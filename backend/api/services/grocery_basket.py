@@ -321,7 +321,7 @@ def optimize_basket(items, *, currency="EUR", allow_multi_store=True, max_stores
     eligible = [plan for plan in complete if within_budget(plan)]
     best = min(eligible, key=ranking, default=None)
     partial = min((plan for plan in plans if within_budget(plan)), key=ranking, default=None) if not complete else None
-    combined = best if allow_multi_store else None
+    combined = (best or partial) if allow_multi_store else None
     savings = None
     if best is not None and single_reference is not None:
         difference = Decimal(single_reference["estimated_total"]) - Decimal(best["estimated_total"])

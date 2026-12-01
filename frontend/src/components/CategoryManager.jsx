@@ -1,5 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
+import { FiTag } from "react-icons/fi";
+import { DashboardCard } from "./DashboardWidgets";
 import api from "../api";
 
 export default function CategoryManager({ categories, onChange }) {
@@ -30,25 +32,24 @@ export default function CategoryManager({ categories, onChange }) {
     }
   }
 
-  return <section className="core-card">
-    <h2>Expense categories</h2>
-    <ul className="core-list">
+  return <DashboardCard title="Expense categories" icon={FiTag}>
+    <ul className="dash-rows">
       {categories.map((category) => <li key={category.id}>
-        <button type="button" disabled={busy} onClick={() => select(category)} aria-label={`Edit ${category.name}`}>{category.name}</button>
+        <button className="dash-button" type="button" disabled={busy} onClick={() => select(category)} aria-label={`Edit ${category.name}`}>{category.name}</button>
       </li>)}
     </ul>
-    <form className="core-form" onSubmit={(event) => { event.preventDefault(); mutate(); }}>
+    <form className="dash-actions category-form" onSubmit={(event) => { event.preventDefault(); mutate(); }}>
       <label>Category name<input required maxLength={50} value={name} onChange={(event) => setName(event.target.value)} disabled={busy} /></label>
-      <button type="submit" disabled={busy || !name.trim()}>{selected ? "Save category" : "Add category"}</button>
+      <button className="dash-button" type="submit" disabled={busy || !name.trim()}>{selected ? "Save category" : "Add category"}</button>
       {selected && <>
-        <button type="button" disabled={busy} onClick={() => select(null)}>Cancel edit</button>
-        <button type="button" disabled={busy} onClick={() => {
+        <button className="dash-button" type="button" disabled={busy} onClick={() => select(null)}>Cancel edit</button>
+        <button className="dash-button" type="button" disabled={busy} onClick={() => {
           if (window.confirm("Delete this category? Its transactions will move to General and its merchant rules will be removed.")) mutate(true);
         }}>Delete category</button>
       </>}
     </form>
     {feedback && <p role={feedback.failed ? "alert" : "status"}>{feedback.message}</p>}
-  </section>;
+  </DashboardCard>;
 }
 
 CategoryManager.propTypes = { categories: PropTypes.array.isRequired, onChange: PropTypes.func.isRequired };

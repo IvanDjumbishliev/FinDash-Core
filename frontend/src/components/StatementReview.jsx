@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import CategoryOptions from "./CategoryOptions";
-import { money as formatMoney } from "../format";
+import { money } from "../format";
 import { bulkReviewChanges, isPossibleDuplicate } from "../statementReview";
 
 const pageSize = 25;
@@ -97,7 +97,7 @@ export default function StatementReview({ rows, busy, onReview, onNext, onBack, 
                   <p>{row.particulars}</p>
                   {row.reference && <p className="statement-muted">Reference {row.reference}</p>}
                 </td>
-                <td>{formatMoney(row.amount, row.currency)}</td>
+                <td>{money(row.amount, row.currency, "symbol")}</td>
                 <td><input aria-label={`Merchant for row ${row.row_id}`} name={`merchant-${row.row_id}`}
                   value={drafts[row.row_id]?.merchant ?? row.merchant} maxLength={255} disabled={busy}
                   onChange={(event) => change(row, "merchant", event.target.value)} /></td>

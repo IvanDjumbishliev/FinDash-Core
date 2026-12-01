@@ -1,7 +1,11 @@
 from django.urls import path
 
+from .views.dashboard import DashboardView
 from .views.deals import FantasticoDealsView, KauflandDealsView, LidlDealsView
-from .views.grocery import GroceryCatalogDetailView, GroceryCatalogView, GroceryOptimizeView, PromotionListView
+from .views.grocery import (
+    GroceryCatalogDetailView, GroceryCatalogView, GroceryOptimizeView,
+    GroceryShoppingListDetailView, GroceryShoppingListView, PromotionListView,
+)
 from .views.leaflet_billa import BillaLeafletView
 from .views.legacy_deals import LegacyLeafletSearchView, LegacyLeafletView
 from .views.pdf_import import (
@@ -12,6 +16,7 @@ from .views.statement_review import MerchantRuleDetailView, MerchantRuleListView
 from .views.views import CategoryDetailView, CategoryListView, GetProfileView, TransactionDetailView, TransactionListView, TransactionStatsView
 
 urlpatterns = [
+    path("dashboard/", DashboardView.as_view(), name="dashboard"),
     path("categories/", CategoryListView.as_view(), name="categories"),
     path("categories/<int:pk>/", CategoryDetailView.as_view(), name="category-detail"),
     path("transaction/<int:pk>/", TransactionDetailView.as_view(), name="transaction-delete"),
@@ -20,6 +25,8 @@ urlpatterns = [
     path("deals/lidl/", LidlDealsView.as_view()),
     path("deals/kaufland/", KauflandDealsView.as_view()),
     path("deals/fantastico/", FantasticoDealsView.as_view()),
+    path("grocery/lists/", GroceryShoppingListView.as_view(), name="grocery-lists"),
+    path("grocery/lists/<int:pk>/", GroceryShoppingListDetailView.as_view(), name="grocery-list-detail"),
     path("grocery/optimize/", GroceryOptimizeView.as_view(), name="grocery-optimize"),
     path("grocery/catalog/", GroceryCatalogView.as_view(), name="grocery-catalog"),
     path("grocery/catalog/<int:pk>/", GroceryCatalogDetailView.as_view(), name="grocery-catalog-detail"),

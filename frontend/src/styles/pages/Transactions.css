@@ -5,7 +5,7 @@
 
 .transactions-container {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: var(--spacing-lg);
   max-width: 1400px;
   margin: 0 auto;
@@ -27,7 +27,7 @@
 
 @media (max-width: 1024px) {
   .transactions-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .form-sidebar {
@@ -38,3 +38,12 @@
 
 .transaction-pagination { margin-top: 15px; justify-content: space-between; color: var(--muted); font-size: .88rem; }
 .transaction-pagination button:disabled { opacity: .52; cursor: default; }
+
+.form-sidebar > .dash-panel { margin-bottom: var(--spacing-lg); }
+.category-form { margin-top: var(--spacing-md); align-items: end; }
+.category-form label { display: grid; gap: .3rem; max-width: 100%; }
+.category-form input, .transaction-item select { max-width: 100%; padding: .45rem; }
+
+.transaction-import { margin-bottom: var(--spacing-md); }
+.expense-breakdown { margin-top: var(--spacing-lg); }
+.expense-breakdown .chart-wrapper { max-width: 32rem; margin-inline: auto; }

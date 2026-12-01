@@ -10,9 +10,11 @@ from browser_harness import Browser, browser_test_password, main, serve, wait_fo
 
 
 def seed_offers():
+    from django.core.cache import cache
     from django.utils import timezone
     from api.models import GroceryCatalogRefresh, GroceryOffer
     from api.services.grocery_catalog import normalize_offer
+    from api.views.deals import DEAL_CACHE_KEYS
 
     now = timezone.now()
     day = now.astimezone(ZoneInfo("Europe/Sofia")).date()
@@ -30,6 +32,11 @@ def seed_offers():
             },
         }, now)
         GroceryOffer.objects.create(retailer=retailer, **values)
+        cache.set(DEAL_CACHE_KEYS[retailer], [{
+            "name": "Rice 1 kg", "price": price, "image_url": "https://example.test/rice.png",
+            "discount_percent": 0,
+        }])
+    cache.set(DEAL_CACHE_KEYS["fantastico"], [])
 
 
 def run(base, site, driver, firefox, temporary):
@@ -51,10 +58,10 @@ def run(base, site, driver, firefox, temporary):
         browser.change('input[name="username"]', username)
         browser.change('input[name="password"]', password)
         assert browser.click("Login")
-        wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent === 'Dashboard';"))
+        wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent.startsWith('Welcome back');"))
         browser.navigate(site + "/transactions")
-        wait_for(lambda: browser.execute('return !!document.querySelector(".core-form input");'))
-        browser.change(".core-form input", "Synthetic school supplies")
+        wait_for(lambda: browser.execute('return !!document.querySelector(".category-form input");'))
+        browser.change(".category-form input", "Synthetic school supplies")
         assert browser.click("Add category")
         wait_for(lambda: "Category saved." in browser.execute("return document.body.innerText;"))
         category = requests.get(base + "/api/categories/", headers=headers, timeout=5).json()[0]
@@ -66,7 +73,7 @@ def run(base, site, driver, firefox, temporary):
         browser.change(tx_selector, token)
         wait_for(lambda: "Transaction category updated." in browser.execute("return document.body.innerText;"))
         assert browser.click("Synthetic school supplies")
-        browser.change(".core-form input", "Synthetic class supplies")
+        browser.change(".category-form input", "Synthetic class supplies")
         assert browser.click("Save category")
         wait_for(lambda: "Synthetic class supplies" in browser.execute("return document.body.innerText;"))
         browser.navigate(site + "/")
@@ -79,13 +86,12 @@ def run(base, site, driver, firefox, temporary):
         wait_for(lambda: browser.execute("return document.querySelector(arguments[0])?.value === 'general';", tx_selector))
 
         browser.navigate(site + "/promotions")
-        wait_for(lambda: browser.execute("return document.querySelectorAll('.core-promotions li').length === 2;"))
-        browser.change(".core-form input", "Rice 1 kg")
-        browser.change(".core-form select", "lidl")
-        wait_for(lambda: browser.execute("return document.querySelectorAll('.core-promotions li').length === 1;"))
-        assert browser.execute("return document.querySelector('.core-promotions a').href === 'https://example.test/lidl';")
-        browser.change(".core-form select", "billa")
-        wait_for(lambda: "Billa offers are currently unavailable." in browser.execute("return document.body.innerText;"))
+        wait_for(lambda: "3,00 €" in browser.execute("return document.querySelector('.deals-container')?.innerText || '';"))
+        browser.execute("document.querySelector('button[aria-label=Lidl]').click();")
+        wait_for(lambda: "2,00 €" in browser.execute("return document.querySelector('.deals-container')?.innerText || '';"))
+        browser.change('input[type="search"]', "Rice 1 kg")
+        assert browser.click("Search")
+        wait_for(lambda: "2 matching offers" in browser.execute("return document.body.innerText;"))
 
         browser.navigate(site + "/grocery")
         wait_for(lambda: browser.execute('return !!document.querySelector("#grocery-search-input");'))
@@ -96,6 +102,16 @@ def run(base, site, driver, firefox, temporary):
         assert browser.click("Optimize basket")
         wait_for(lambda: "Used only exact product matches" in browser.execute("return document.body.innerText;"))
         assert "Savings from verified offers" in browser.execute("return document.body.innerText;")
+        browser.change('form input[maxlength="80"]', "Weekly rice")
+        assert browser.click("Save list")
+        wait_for(lambda: "Weekly rice" in browser.execute("return document.querySelector('.grocery-saved-list')?.innerText || '';"))
+        other = requests.post(base + "/api/user/register/", json={
+            "username": f"other-{uuid4().hex[:8]}", "password": password,
+        }, timeout=5).json()
+        other_headers = {"Authorization": f"Bearer {other['access']}"}
+        assert requests.get(base + "/api/grocery/lists/", headers=other_headers, timeout=5).json() == []
+        dashboard = requests.get(base + "/api/dashboard/", headers=other_headers, timeout=5).json()
+        assert dashboard["recent"] == [] and dashboard["activity"] == []
         browser.navigate(site + "/")
         wait_for(lambda: "Last estimated total" in browser.execute("return document.body.innerText;"))
 

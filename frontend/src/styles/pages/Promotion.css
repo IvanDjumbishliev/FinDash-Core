@@ -1,0 +1,15 @@
+.promotions-container {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1.25rem;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
+}
+
+@media (max-width: 800px) {
+    .promotions-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

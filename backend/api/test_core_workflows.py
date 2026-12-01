@@ -63,7 +63,7 @@ class CategoryWorkflowTests(TestCase):
         for path in (
             "chat/", "stocks/watchlist/", "portfolios/", "goals/", "budgets/", "forecast/cash-flow/",
             "subscriptions/", "news/", "reports/", "receipts/preview/", "warranties/", "loyalty-cards/",
-            "pantry/", "grocery/lists/", "grocery/personalized-deals/", "notifications/",
+            "pantry/", "grocery/lists/invitations/", "grocery/personalized-deals/", "notifications/",
         ):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get("/api/" + path).status_code, 404)

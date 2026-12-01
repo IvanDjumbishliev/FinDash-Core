@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiMinus, FiPlus, FiSearch, FiShoppingCart, FiTrash2 } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import api from "../api";
+import api, { currentAccount } from "../api";
 import GroceryBasketResults, { ProductImage, RetailerMark } from "../components/GroceryBasketResults";
 import { money } from "../format";
 import { basketSettings, errorText, retailerIds, units } from "../groceryOptimizer";
-import { currentAccount } from "../api";
 import { defaultGroceryItem as defaultItem, groceryDraft, storeGroceryDraft, storeRecommendation } from "../groceryDraft";
 import "../styles/pages/GroceryOptimizer.css";
 
@@ -21,6 +20,10 @@ export default function GroceryOptimizer() {
   const [search, setSearch] = useState(null);
   const [dropdown, setDropdown] = useState(false);
   const [active, setActive] = useState(-1);
+  const [name, setName] = useState("");
+  const [saved, setSaved] = useState(null);
+  const [savedError, setSavedError] = useState("");
+  const [savedRevision, setSavedRevision] = useState(0);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -47,6 +50,14 @@ export default function GroceryOptimizer() {
     }, 240);
     return () => { clearTimeout(timer); controller.abort(); };
   }, [options.currency, searchKey, selectedStores, term]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get(`${endpoint}lists/`, { signal: controller.signal })
+      .then(({ data }) => { if (!controller.signal.aborted) setSaved(data); })
+      .catch(() => { if (!controller.signal.aborted) setSavedError("Couldn’t load saved lists."); });
+    return () => controller.abort();
+  }, [savedRevision]);
 
   function changeList(next) {
     setItems(next);
@@ -104,10 +115,50 @@ export default function GroceryOptimizer() {
       const { data } = await api.post(`${endpoint}optimize/`, basketSettings(items, options));
       setResult(data);
       storeRecommendation(account, data);
-      setNotice("Basket comparison ready.");
+      setNotice(data.best_basket ? "Basket comparison ready."
+        : data.budget_exceeded ? data.explanation : "Comparison ready with unmatched items.");
       requestAnimationFrame(() => resultsHeading.current?.focus());
     } catch (failure) {
       setError(errorText(failure, "Couldn’t compare these offers. Try again."));
+    } finally {
+      setBusy("");
+    }
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    if (busy || !name.trim() || !checkList()) return;
+    setBusy("save");
+    setError("");
+    try {
+      await api.post(`${endpoint}lists/`, { name: name.trim(), ...basketSettings(items, options) });
+      setNotice(`Saved ${name.trim()}.`);
+      setName("");
+      setSavedError("");
+      setSavedRevision((value) => value + 1);
+    } catch (failure) {
+      setError(errorText(failure, "Couldn’t save this list."));
+    } finally {
+      setBusy("");
+    }
+  }
+
+  function load(record) {
+    const { items: rows, ...settings } = record.settings;
+    changeList(rows.map((row) => ({ ...defaultItem, ...row, id: ++id.current })));
+    changeOptions({ ...initialOptions, ...settings, max_budget: settings.max_budget ?? "" });
+    setNotice(`Loaded ${record.name}.`);
+  }
+
+  async function remove(record) {
+    setBusy("delete");
+    setSavedError("");
+    try {
+      await api.delete(`${endpoint}lists/${record.id}/`);
+      setSaved((previous) => previous.filter((item) => item.id !== record.id));
+      setNotice(`Deleted ${record.name}.`);
+    } catch {
+      setSavedError("Couldn’t delete this list.");
     } finally {
       setBusy("");
     }
@@ -233,6 +284,23 @@ export default function GroceryOptimizer() {
           <p className="grocery-muted">Based on advertised offers. Store inventory is unverified.</p>
         </section>
 
+        <section className="grocery-panel" aria-labelledby="grocery-saved-heading">
+          <h2 id="grocery-saved-heading">Saved lists</h2>
+          <form onSubmit={save}><label>List name<input value={name} maxLength={80} disabled={Boolean(busy)}
+            onChange={(event) => setName(event.target.value)} /></label>
+            <button type="submit" disabled={Boolean(busy) || !items.length || !name.trim()}>Save list</button>
+          </form>
+          {savedError ? <p role="alert">{savedError} <button type="button" onClick={() => { setSavedError(""); setSavedRevision((value) => value + 1); }}>Try again</button></p>
+            : saved === null ? <p className="grocery-muted" role="status">Loading saved lists…</p>
+              : !saved.length ? <p className="grocery-muted">Save a named list to use it again.</p>
+                : <ul className="grocery-saved-list">{saved.map((record) => <li key={record.id}>
+                  <strong>{record.name}</strong>
+                  <span>
+                    <button type="button" onClick={() => load(record)} disabled={Boolean(busy)} aria-label={`Load ${record.name}`}>Load</button>
+                    <button type="button" onClick={() => remove(record)} disabled={Boolean(busy)} aria-label={`Delete ${record.name}`}><FiTrash2 aria-hidden="true" /></button>
+                  </span>
+                </li>)}</ul>}
+        </section>
       </aside>
     </div>
 

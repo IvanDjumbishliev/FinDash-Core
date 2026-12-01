@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import api from "../api";
 import { categoryLabel } from "../categories";
 import CategoryOptions from "./CategoryOptions";
-import { money as formatMoney } from "../format";
+import { money } from "../format";
 
 const root = "/api/bank-statement/";
 const limit = 25;
@@ -78,7 +78,7 @@ function History({ categories }) {
                 <ul className="statement-review-list">
                   {transactions?.results.map((row) => (
                     <li key={row.id}>{row.timestamp.slice(0, 10)} · {row.merchant} · {categoryLabel(row.category, categories)}
-                      {" · "}{formatMoney(row.amount, row.currency)}</li>
+                      {" · "}{money(row.amount, row.currency, "symbol")}</li>
                   ))}
                 </ul>
                 <div className="statement-actions">

@@ -41,6 +41,7 @@ else:
     ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]")
 
 API_KEY = env("CORE_API_KEY", default="").strip()
+GROCERY_MATCH_GEMINI_MODEL = env("GROCERY_MATCH_GEMINI_MODEL", default="gemini-3.8-flash")
 STATEMENT_GEMINI_MODEL = env("STATEMENT_GEMINI_MODEL", default="gemini-3.8-flash")
 
 # Persistent sessions work across Gunicorn workers and do not depend on the task broker.

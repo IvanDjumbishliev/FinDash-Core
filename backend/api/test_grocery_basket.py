@@ -187,3 +187,18 @@ class GroceryBasketTests(TestCase):
         verified = self.optimize(items, criterion="max_verified_savings").data
         self.assertEqual(verified["verified_savings"]["estimated_savings"], "3.00")
         self.assertIn("exact product matches", verified["explanation"])
+
+    def test_saved_lists_round_trip_canonical_quantity_and_isolate_owners(self):
+        url = "/api/grocery/lists/"
+        payload = {"name": "Weekly groceries", "items": [self.item("Rice", 1300, unit="g")], "retailers": ["lidl"]}
+        created = self.client.post(url, payload, format="json")
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.data["settings"]["items"][0]["unit"], "kg")
+        self.assertEqual(Decimal(created.data["settings"]["items"][0]["quantity"]), Decimal("1.3"))
+        self.assertEqual(self.client.get(url).data[0]["name"], payload["name"])
+        other = APIClient()
+        other.force_authenticate(get_user_model().objects.create_user(username="other-shopper"))
+        target = f"{url}{created.data['id']}/"
+        self.assertEqual(other.get(url).data, [])
+        self.assertEqual(other.delete(target).status_code, 404)
+        self.assertEqual(self.client.delete(target).status_code, 204)

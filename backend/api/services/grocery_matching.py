@@ -6,7 +6,9 @@ from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from difflib import SequenceMatcher
 
+from django.core.exceptions import PermissionDenied
 
+from api.models import GroceryMatchReview
 from api.services.grocery_catalog import normalized, parse_package
 
 # Specific preparations are evaluated before generic grocery names.
@@ -303,3 +305,59 @@ def compare_products(a, b):
     if a.title and b.title and spelling_only and score >= Decimal("0.88"):
         return result("comparable", "similar_titles", "fuzzy", score)
     return result("needs_review", "ambiguous_title_similarity", "fuzzy", score)
+
+
+def persisted_pair(left, right):
+    if left.pk is None or right.pk is None or left.pk == right.pk:
+        return None
+    return tuple(sorted((left, right), key=lambda offer: offer.pk))
+
+
+def review_signature(pair):
+    values = [
+        [offer.pk, offer.product_name, offer.brand, offer.category, str(offer.quantity),
+         offer.measurement_unit, offer.pack_count]
+        for offer in pair
+    ]
+    return hashlib.sha256(json.dumps(["rules-v1", values], ensure_ascii=False).encode()).hexdigest()
+
+
+def is_reviewable(match):
+    a, b = match.left, match.right
+    return (
+        match.relation == "needs_review" and not (a.ambiguous or b.ambiguous)
+        and a.unit == b.unit and a.unit in ("kg", "l", "item") and a.quantity is not None and b.quantity is not None
+    )
+
+
+def match_offers(left, right, *, ai_assist=False):
+    match = rule_match(left, right)
+    if not is_reviewable(match):
+        return match
+    pair = persisted_pair(left, right)
+    if pair:
+        review = GroceryMatchReview.objects.filter(
+            left=pair[0], right=pair[1], signature=review_signature(pair),
+        ).first()
+        if review:
+            relation = "comparable" if review.decision == GroceryMatchReview.Decision.APPROVE else "incompatible"
+            return replace(match, relation=relation, method="human_review", confidence=None)
+    if ai_assist is True:
+        from api.services.grocery_match_ai import suggest_match
+
+        match = replace(match, ai_suggestion=suggest_match(match))
+    return match
+
+
+def review_match(left, right, *, reviewer, decision):
+    if not reviewer or not reviewer.is_authenticated or not reviewer.is_active or not reviewer.is_staff:
+        raise PermissionDenied("Only catalog staff can review product matches.")
+    if decision not in GroceryMatchReview.Decision.values:
+        raise ValueError("Choose a supported review decision.")
+    pair = persisted_pair(left, right)
+    if not pair or not is_reviewable(rule_match(*pair)):
+        raise ValueError("Only persisted, compatible-unit pairs marked for review can be reviewed.")
+    return GroceryMatchReview.objects.update_or_create(
+        left=pair[0], right=pair[1],
+        defaults={"signature": review_signature(pair), "decision": decision, "reviewer": reviewer},
+    )[0]

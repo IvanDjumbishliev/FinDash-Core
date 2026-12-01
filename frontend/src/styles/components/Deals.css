@@ -1,0 +1,127 @@
+.deals-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    height: clamp(25rem, 76vh, 48rem);
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--panel, white);
+    box-shadow: 0 12px 36px rgba(71, 78, 104, 0.08);
+}
+
+.deals-container h2 {
+    color: var(--ink, #101828);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.deal-store-picker {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.deal-store-picker .button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: 3.75rem;
+    padding: 0.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+
+.deal-store-picker .button.active {
+    border-color: var(--violet, #6d5dfc);
+    background: var(--accent-surface);
+    box-shadow: inset 0 0 0 1px var(--violet, #6d5dfc);
+}
+
+.deal-store-picker img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 2.85rem;
+    object-fit: contain;
+}
+
+.deals-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+    padding: 0.25rem 0.35rem 0.5rem 0.15rem;
+}
+
+.deal-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+    gap: 0.75rem;
+}
+
+.deal-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+
+.deal-card-image {
+    width: 100%;
+    height: 8.5rem;
+    background: var(--white);
+    padding: 0.5rem;
+    object-fit: contain;
+}
+
+.deal-card-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.deal-name {
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.deal-card-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.deal-value {
+    color: var(--price-text);
+    background: var(--price-surface);
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    font-weight: 800;
+}
+
+.deal-savings {
+    color: var(--price-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.deal-empty-state {
+    padding: 0.75rem;
+    border-radius: 10px;
+    background: var(--accent-surface);
+    color: var(--muted);
+}

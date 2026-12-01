@@ -23,12 +23,9 @@ function validCurrency(currency) {
   return typeof currency === "string" && /^[A-Z]{3}$/.test(currency);
 }
 
-export function money(value, currency) {
+export function money(value, currency, currencyDisplay = "code") {
   const number = amount(value);
   if (number === null || !validCurrency(currency)) return "—";
-  return new Intl.NumberFormat(undefined, {
-    style: "currency", currency, currencyDisplay: "code",
-    minimumFractionDigits: 2, maximumFractionDigits: 2,
-  }).format(number);
+  const digits = currencyDisplay === "code" ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {};
+  return new Intl.NumberFormat(undefined, { style: "currency", currency, currencyDisplay, ...digits }).format(number);
 }
-

@@ -3,6 +3,7 @@ import api from "../api";
 import { DashboardError, DashboardLoading } from "../components/DashboardFeedback";
 import CategoryManager from "../components/CategoryManager";
 import PDFEnter from "../components/PDFEnter";
+import ExpenseBreakdown from "../components/ExpenseBreakdown";
 import TransactionList from "../components/TransactionList";
 import TransactionForm from "../components/TransactionForm";
 import "../styles/pages/Transactions.css";
@@ -76,17 +77,16 @@ export default function Transactions() {
 
   return (
     <div className="transactions-page">
-      <header className="core-page core-heading">
-        <h1>Transactions</h1>
-        <PDFEnter categories={categories} onImported={() => { setOffset(0); refresh(); }} />
-      </header>
       <div className="transactions-container">
         <aside className="form-sidebar">
           {categoryError && <DashboardError onRetry={refresh}>Could not load custom categories.</DashboardError>}
-          <CategoryManager categories={categories} onChange={refresh} />
           <TransactionForm categories={categories} onTransactionAdded={() => { setOffset(0); refresh(); }} />
+          <CategoryManager categories={categories} onChange={refresh} />
         </aside>
         <main className="transactions-main">
+          <div className="dash-actions transaction-import">
+            <PDFEnter categories={categories} onImported={() => { setOffset(0); refresh(); }} />
+          </div>
           <div className="transactions-content">
             <p role="status">{notice}</p>
             {!current ? <DashboardLoading label="Loading transactions" /> : current.failed
@@ -102,6 +102,7 @@ export default function Transactions() {
                 </nav>
               </> : <div><h2>All Transactions</h2><p className="dash-empty">Record a transaction or import a statement to get started.</p></div>}
           </div>
+          <ExpenseBreakdown revision={revision} />
         </main>
       </div>
     </div>

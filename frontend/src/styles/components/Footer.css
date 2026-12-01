@@ -1,0 +1,134 @@
+.footer {
+    background: var(--surface);
+    color: var(--ink);
+    padding: 2rem 0;
+    margin-top: auto;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 2rem;
+    gap: 2rem;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h4 {
+    color: var(--link-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-section a:hover {
+    color: var(--link-color);
+}
+
+.footer-section p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.footer-bottom p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    justify-content: flex-start;
+}
+
+.social-icon {
+    font-size: 2.5rem;
+    color: var(--link-color);
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--link-hover);
+    transform: translateY(-3px);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-btn {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: transparent;
+    display: inline-block;
+}
+
+.footer-btn:hover {
+    background: var(--background-color);
+    color: var(--link-color);
+    transform: translateX(1px);
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 2rem;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .social-icon {
+        font-size: 2rem;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+    .footer-btn {
+        text-align: center;
+        width: 200px;
+    }
+}

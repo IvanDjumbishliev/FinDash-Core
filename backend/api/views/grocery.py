@@ -3,7 +3,8 @@ import unicodedata
 from dataclasses import replace
 from decimal import Decimal
 
-from django.db import DatabaseError
+from django.contrib.auth import get_user_model
+from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
@@ -12,7 +13,7 @@ from rest_framework.parsers import JSONParser
 from rest_framework.response import Response
 
 from api.throttles import SensitiveEndpointThrottle
-from api.models import GroceryOffer, GroceryRetailer
+from api.models import GroceryOffer, GroceryRetailer, GroceryShoppingList
 from api.services.grocery_basket import BasketLimit, infer_unit, optimize_basket, requested_product
 from api.services.grocery_catalog import UNIT, normalized, parse_package
 from api.services.grocery_matching import describe
@@ -224,3 +225,61 @@ class PromotionListView(APIView):
         if term:
             offers = offers.filter(Q(normalized_name__icontains=term) | Q(product_name__icontains=serializer.validated_data["q"]))
         return Response(PromotionSerializer(offers.order_by("expires_on", "retailer", "pk")[:100], many=True).data)
+
+
+def saved_product(row):
+    return {
+        "name": row["name"], "quantity": format(row["quantity"], "f"), "unit": row["product"].unit,
+        "preferred_brand": row["preferred_brand"], "allow_substitutions": row["allow_substitutions"],
+    }
+
+
+class ShoppingListInput(GroceryBasketInput):
+    name = serializers.CharField(max_length=80)
+
+
+class ShoppingListOutput(serializers.ModelSerializer):
+    class Meta:
+        model = GroceryShoppingList
+        fields = ("id", "name", "settings", "created_at")
+
+
+class GroceryShoppingListView(APIView):
+    parser_classes = [JSONParser]
+
+    @extend_schema(responses=ShoppingListOutput(many=True))
+    def get(self, request):
+        records = GroceryShoppingList.objects.filter(owner=request.user)
+        return Response(ShoppingListOutput(records, many=True).data)
+
+    @extend_schema(request=ShoppingListInput, responses={201: ShoppingListOutput})
+    def post(self, request):
+        serializer = ShoppingListInput(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data.copy()
+        name = data.pop("name")
+        data["overhead_per_store"] = str(data["overhead_per_store"])
+        if data.get("max_budget") is not None:
+            data["max_budget"] = str(data["max_budget"])
+        data["max_stores"] = min(data["max_stores"], len(data["retailers"]))
+        data["items"] = [saved_product(row) for row in data["items"]]
+        try:
+            with transaction.atomic():
+                owner = get_user_model().objects.select_for_update().get(pk=request.user.pk)
+                if GroceryShoppingList.objects.filter(owner=owner).count() >= 50:
+                    return Response({"name": ["Delete a saved list before adding another."]}, status=400)
+                record = GroceryShoppingList.objects.create(owner=owner, name=name, settings=data)
+        except IntegrityError:
+            return Response({"name": ["A shopping list with this name already exists."]}, status=400)
+        return Response(ShoppingListOutput(record).data, status=201)
+
+
+class GroceryShoppingListDetailView(APIView):
+    @extend_schema(responses=ShoppingListOutput)
+    def get(self, request, pk):
+        record = get_object_or_404(GroceryShoppingList, owner=request.user, pk=pk)
+        return Response(ShoppingListOutput(record).data)
+
+    def delete(self, request, pk):
+        get_object_or_404(GroceryShoppingList, owner=request.user, pk=pk).delete()
+        return Response(status=204)
