@@ -1,0 +1,118 @@
+"""Browser coverage for expense categories, catalog promotions and basket recommendations."""
+import sys
+from datetime import timedelta
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+import requests
+
+from browser_harness import Browser, browser_test_password, main, serve, wait_for
+
+
+def seed_offers():
+    from django.utils import timezone
+    from api.models import GroceryCatalogRefresh, GroceryOffer
+    from api.services.grocery_catalog import normalize_offer
+
+    now = timezone.now()
+    day = now.astimezone(ZoneInfo("Europe/Sofia")).date()
+    for retailer, price in (("lidl", "2,00 €"), ("kaufland", "3,00 €")):
+        GroceryCatalogRefresh.objects.create(
+            retailer=retailer, last_attempt_at=now, last_success_at=now, status="success", offer_count=1,
+        )
+        values = normalize_offer({
+            "name": "Rice 1 kg",
+            "_catalog": {
+                "source_url": f"https://example.test/{retailer}",
+                "start": (day - timedelta(days=1)).isoformat(),
+                "end": (day + timedelta(days=1)).isoformat(),
+                "price_text": price,
+            },
+        }, now)
+        GroceryOffer.objects.create(retailer=retailer, **values)
+
+
+def run(base, site, driver, firefox, temporary):
+    username = f"core-browser-{uuid4().hex[:8]}"
+    password = browser_test_password()
+    account = requests.post(base + "/api/user/register/", json={"username": username, "password": password}, timeout=5)
+    assert account.status_code == 201
+    token = account.json()["access"]
+    headers = {"Authorization": f"Bearer {token}"}
+    transaction = requests.post(base + "/api/transactions/", headers=headers, json={
+        "amount": "-12.00", "particulars": "Synthetic stationery", "category": "general", "currency": "EUR",
+    }, timeout=5)
+    assert transaction.status_code == 201
+    tx_selector = f'[aria-label="Category for transaction {transaction.json()["id"]}"]'
+
+    browser = Browser(driver, firefox)
+    try:
+        browser.navigate(site + "/login")
+        browser.change('input[name="username"]', username)
+        browser.change('input[name="password"]', password)
+        assert browser.click("Login")
+        wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent === 'Dashboard';"))
+        browser.navigate(site + "/transactions")
+        wait_for(lambda: browser.execute('return !!document.querySelector(".core-form input");'))
+        browser.change(".core-form input", "Synthetic school supplies")
+        assert browser.click("Add category")
+        wait_for(lambda: "Category saved." in browser.execute("return document.body.innerText;"))
+        category = requests.get(base + "/api/categories/", headers=headers, timeout=5).json()[0]
+        token = f"custom:{category['id']}"
+        wait_for(lambda: browser.execute(
+            "return [...document.querySelector(arguments[0]).options].some(o => o.value === arguments[1]);",
+            tx_selector, token,
+        ))
+        browser.change(tx_selector, token)
+        wait_for(lambda: "Transaction category updated." in browser.execute("return document.body.innerText;"))
+        assert browser.click("Synthetic school supplies")
+        browser.change(".core-form input", "Synthetic class supplies")
+        assert browser.click("Save category")
+        wait_for(lambda: "Synthetic class supplies" in browser.execute("return document.body.innerText;"))
+        browser.navigate(site + "/")
+        wait_for(lambda: "Synthetic class supplies" in browser.execute("return document.body.innerText;"))
+
+        browser.navigate(site + "/transactions")
+        wait_for(lambda: browser.click("Synthetic class supplies"))
+        browser.execute("window.confirm = () => true;")
+        assert browser.click("Delete category")
+        wait_for(lambda: browser.execute("return document.querySelector(arguments[0])?.value === 'general';", tx_selector))
+
+        browser.navigate(site + "/promotions")
+        wait_for(lambda: browser.execute("return document.querySelectorAll('.core-promotions li').length === 2;"))
+        browser.change(".core-form input", "Rice 1 kg")
+        browser.change(".core-form select", "lidl")
+        wait_for(lambda: browser.execute("return document.querySelectorAll('.core-promotions li').length === 1;"))
+        assert browser.execute("return document.querySelector('.core-promotions a').href === 'https://example.test/lidl';")
+        browser.change(".core-form select", "billa")
+        wait_for(lambda: "Billa offers are currently unavailable." in browser.execute("return document.body.innerText;"))
+
+        browser.navigate(site + "/grocery")
+        wait_for(lambda: browser.execute('return !!document.querySelector("#grocery-search-input");'))
+        browser.change("#grocery-search-input", "Rice 1 kg")
+        assert browser.click("Add item")
+        browser.change(".grocery-setting-grid select", "max_verified_savings")
+        browser.change(".grocery-setting-grid input", "2.50")
+        assert browser.click("Optimize basket")
+        wait_for(lambda: "Used only exact product matches" in browser.execute("return document.body.innerText;"))
+        assert "Savings from verified offers" in browser.execute("return document.body.innerText;")
+        browser.navigate(site + "/")
+        wait_for(lambda: "Last estimated total" in browser.execute("return document.body.innerText;"))
+
+        for path in (
+            "chat", "stocks", "portfolios", "goals", "budgets", "forecast", "subscriptions", "news",
+            "reports", "receipts", "warranties", "loyalty-wallet", "pantry", "grocery/household/1",
+            "my-deals", "my-products", "notifications",
+        ):
+            browser.navigate(site + "/" + path)
+            wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent === '404 Not Found';"))
+        print("Passed login, category creation and reassignment, promotion search and retailer filters, basket optimization, dashboard, and removed route checks.")
+    finally:
+        browser.close()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--serve"]:
+        serve(*sys.argv[2:], configure=seed_offers)
+    else:
+        main(run, __file__)

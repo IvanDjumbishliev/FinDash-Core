@@ -1,0 +1,169 @@
+.statement-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(calc(100% - 1.5rem), 49rem);
+    max-height: calc(100% - 1.5rem);
+    margin: auto;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.statement-dialog::backdrop { background: rgba(9, 15, 27, 0.65); }
+
+.statement-dialog[open],
+.statement-dialog form,
+.statement-dialog fieldset,
+.statement-dialog section {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.statement-dialog fieldset { min-width: 0; border: 0; }
+
+.statement-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.65rem;
+}
+
+.statement-fields label { display: grid; gap: 0.25rem; min-width: 0; }
+.statement-fields :is(input, select) { width: 100%; }
+
+.statement-dialog :is(button, select, input:not([type="checkbox"])) {
+    min-height: 42px;
+    min-width: 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--field-surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.statement-dialog button { justify-self: start; }
+.statement-dialog button:disabled { opacity: 0.55; cursor: default; }
+.statement-dialog .statement-primary { background: var(--primary-color); color: white; }
+.statement-dialog :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.statement-actions, .statement-consent { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.statement-consent { align-items: baseline; flex-wrap: nowrap; }
+.statement-consent input { flex: none; accent-color: var(--primary-color); }
+
+.statement-table { overflow: auto; max-height: 20rem; border: 1px solid var(--border-subtle); }
+.statement-table table { width: 100%; border-collapse: collapse; }
+.statement-table :is(th, td) { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+.statement-table :is(td, th):not(:nth-child(2)) { white-space: nowrap; }
+.statement-table td:nth-child(2) { min-width: 9rem; overflow-wrap: anywhere; }
+
+.statement-error { color: var(--error-color); }
+.statement-errors { padding-left: 1.5rem; }
+
+#statement-column-mapping { margin-top: 0.5rem; }
+#statement-column-mapping[hidden] { display: none; }
+
+.statement-review-list { list-style: none; padding: 0; }
+.statement-review-row { padding: 0.7rem; border-bottom: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.statement-review-row:last-child { border-bottom: 0; }
+.statement-review-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.statement-review-heading label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.statement-muted { color: var(--muted); font-size: 0.875rem; }
+.statement-duplicate { margin: 0.3rem 0; font-size: 0.9rem; font-weight: 700; }
+.statement-dialog .statement-correction {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    align-items: end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.statement-correction label { display: grid; gap: 0.2rem; min-width: 0; }
+.statement-correction :is(input, select) { width: 100%; }
+.statement-table:has(.statement-review-list) { border-radius: 9px; max-height: min(48vh, 32rem); }
+.statement-history-details { margin-top: 0.5rem; }
+.statement-secondary {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--ink);
+    background: var(--surface);
+}
+
+.statement-wizard { width: min(calc(100% - 1.5rem), 62rem); }
+.statement-wizard, .statement-wizard section { grid-template-columns: minmax(0, 1fr); }
+.statement-wizard h3:focus { outline: none; }
+.statement-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+}
+
+.statement-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.statement-steps li[aria-current="step"] {
+    background: var(--accent-surface);
+    border-color: var(--violet);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.statement-steps li[data-completed] { color: var(--ink); }
+
+.statement-drop {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.statement-drop[data-dragging="true"] {
+    background: var(--accent-surface);
+    border-color: var(--violet);
+}
+
+.statement-drop input { display: block; max-width: 100%; }
+.statement-drop small { color: var(--muted); }
+.statement-wizard progress { width: 100%; accent-color: var(--primary-color); }
+.statement-wizard .statement-table { max-width: 100%; }
+.statement-wizard .statement-table table { min-width: 47rem; }
+.statement-wizard .statement-table :is(th, td) { vertical-align: top; }
+.statement-wizard .statement-table td { white-space: normal; }
+.statement-wizard .statement-table td:nth-child(2) { width: 24%; max-width: 18rem; }
+.statement-wizard .statement-table input:not([type="checkbox"]) { width: 100%; min-width: 8rem; }
+
+.statement-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.55rem;
+}
+
+.statement-totals div {
+    padding: 0.65rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    background: var(--field-surface);
+}
+
+.statement-totals dt { color: var(--muted); }
+.statement-totals dd { font-size: 1.35rem; font-weight: 750; }
+.statement-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

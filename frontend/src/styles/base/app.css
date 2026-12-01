@@ -1,0 +1,124 @@
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(109, 93, 252, 0.10), transparent 28rem),
+    radial-gradient(circle at 0% 28%, rgba(22, 199, 183, 0.08), transparent 22rem),
+    var(--page);
+  color: var(--ink);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboard-shell {
+  max-width: 1240px;
+  min-height: calc(100vh - 76px);
+  margin: 0 auto;
+  padding: 38px 24px 64px;
+}
+
+.main-container {
+  background: transparent;
+}
+
+.card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(71, 78, 104, 0.12);
+}
+
+.form-control {
+  min-height: 48px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--field-surface);
+}
+
+.form-control:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(109, 93, 252, 0.09);
+  background: var(--surface);
+}
+
+.btn {
+  min-height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-color), #6650e2);
+  box-shadow: 0 10px 24px rgba(109, 93, 252, 0.20);
+}
+
+.transactions-page {
+  background: transparent;
+}
+
+.transactions-container {
+  padding: 38px 24px 64px;
+}
+
+.transactions-main,
+.form-sidebar {
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 12px 36px rgba(71, 78, 104, 0.07);
+}
+
+@media (max-width: 640px) {
+  .dashboard-shell, .transactions-container { padding: 20px 16px 48px; }
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-surface);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.auth-theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.skip-to-content {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  padding: 9px 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.skip-to-content:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { animation: none; }
+}
+
+#main-content .grocery-page { min-width: 0; }
+
+#main-content :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}

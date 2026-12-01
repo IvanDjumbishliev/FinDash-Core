@@ -1,0 +1,16 @@
+env/
+venv/
+ENV/
+.env/
+.env
+.venv/
+env.bak/
+venv.bak/
+
+# Local environment files at any directory level
+.env.*
+!.env.example
+
+# Python artifacts from browser tests
+__pycache__/
+*.pyc

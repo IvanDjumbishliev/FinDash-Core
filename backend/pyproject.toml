@@ -1,0 +1,24 @@
+[project]
+name = "findash-core"
+version = "0.1.0"
+description = "FinDash Core REST API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2.19,<5.3",
+    "gunicorn>=23,<26",
+    "whitenoise>=6.8,<7",
+    "django-cors-headers",
+    "djangorestframework>=3.18.2,<4",
+    "drf-spectacular>=0.29,<1",
+    "djangorestframework-simplejwt>=5.5.1,<6",
+    "PyJWT>=2.15,<3",
+    "psycopg2-binary",
+    "python-decouple",
+    "redis>=5.2.1",
+    "requests>=2.33,<3",
+    "google-genai>=1.8.0",
+    "beautifulsoup4",
+    "pillow>=13,<14",
+    "pymupdf>=2.1",
+]

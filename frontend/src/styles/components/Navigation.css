@@ -1,0 +1,15 @@
+.core-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.core-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1.15rem; }
+.core-navigation a { color: var(--ink); text-decoration: none; }
+.core-navigation a:hover, .core-navigation a.active:not(.core-brand) { text-decoration: underline; }
+.core-brand { font-size: 1.25rem; font-weight: 750; }

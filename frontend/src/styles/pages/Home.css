@@ -1,0 +1,47 @@
+.core-page {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.core-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.core-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.core-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.core-card h2 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+.core-card p { margin-block: 0.55rem; }
+.core-card a { display: inline-block; margin-top: 0.65rem; }
+.core-list, .core-promotions { list-style: none; padding: 0; }
+.core-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.core-list strong { flex-shrink: 0; }
+.core-form { display: flex; flex-wrap: wrap; align-items: end; gap: 0.65rem; margin-block: 0.75rem; }
+.core-form label { display: grid; gap: 0.3rem; max-width: 100%; }
+.core-form :is(input, select), .transaction-item select { max-width: 100%; padding: 0.45rem; }
+.form-sidebar > .core-card { margin-bottom: 1rem; }
