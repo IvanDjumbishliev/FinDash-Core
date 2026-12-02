@@ -1,38 +1,17 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { FiChevronDown } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
 import { currentAccount } from "../api";
 import { NavLink, Link } from "react-router-dom";
 import "../styles/components/Navigation.css";
 
-const primary = [["/", "Overview"], ["/transactions", "Transactions"]];
-const extra = [{ name: "Shopping", links: [["/promotions", "Deals"], ["/grocery", "Grocery basket"]] }];
+const links = [
+  ["/", "Overview"],
+  ["/transactions", "Transactions"],
+  ["/promotions", "Deals"],
+  ["/grocery", "Grocery basket"],
+];
 
 function Navigation() {
   const isLoggedIn = currentAccount() !== null;
-  const [open, setOpen] = useState(false);
-  const id = useId();
-  const menu = useRef(null);
-  const trigger = useRef(null);
-
-  useEffect(() => {
-    if (!open) return;
-    function closeOutside(event) {
-      if (!menu.current?.contains(event.target)) setOpen(false);
-    }
-    function closeOnEscape(event) {
-      if (event.key === "Escape" && menu.current?.contains(document.activeElement)) {
-        setOpen(false);
-        trigger.current?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [open]);
 
   return (
     <nav className="nav-container" aria-label="Main navigation">
@@ -42,26 +21,10 @@ function Navigation() {
       </Link>
       {isLoggedIn && <div className="nav-sections">
         <ul className="nav-primary-links">
-          {primary.map(([path, label]) => <li key={path}><NavLink to={path} end={path === "/"}>{label}</NavLink></li>)}
+          {links.map(([path, label]) => <li key={path}>
+            <NavLink to={path} end={path === "/"}>{label}</NavLink>
+          </li>)}
         </ul>
-        <div className="nav-disclosure" ref={menu} onBlur={(event) => {
-          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-        }}>
-          <button ref={trigger} type="button" className="nav-menu-trigger" onClick={() => setOpen(!open)}
-            aria-expanded={open} aria-controls={id}><span className="nav-more-label">More</span>
-            <span className="nav-mobile-label">Menu</span> <FiChevronDown aria-hidden="true" /></button>
-          <div id={id} className="nav-menu" hidden={!open}>
-            <ul className="nav-menu-primary">{primary.map(([path, label]) => <li key={path}>
-              <NavLink to={path} end={path === "/"} onClick={() => setOpen(false)}>{label}</NavLink>
-            </li>)}</ul>
-            {extra.map(({ name, links }) => <div key={name}>
-              <p>{name}</p>
-              <ul>{links.map(([path, label]) => <li key={path}>
-                <NavLink to={path} onClick={() => setOpen(false)}>{label}</NavLink>
-              </li>)}</ul>
-            </div>)}
-          </div>
-        </div>
       </div>}
       <div className="nav-actions">
         <ThemeToggle />
