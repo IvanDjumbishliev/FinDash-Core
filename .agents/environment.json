@@ -1,0 +1,13 @@
+{
+  "install": "(cd backend && uv sync --locked --no-install-project && uv run --locked python manage.py migrate --noinput) && (cd frontend && npm ci --no-audit --no-fund)",
+  "terminals": [
+    {
+      "name": "backend",
+      "command": "cd backend && uv run --locked python manage.py runserver 127.0.0.1:8000"
+    },
+    {
+      "name": "frontend",
+      "command": "cd frontend && npm run dev -- --host 127.0.0.1 --port 5173"
+    }
+  ]
+}
