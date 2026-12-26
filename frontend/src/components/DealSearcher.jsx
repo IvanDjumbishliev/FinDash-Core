@@ -1,5 +1,6 @@
-import { dealResults, storeList } from "./dealProps";
 import { useState } from "react";
+import { FiSearch } from "react-icons/fi";
+import { dealResults, storeList } from "./dealProps";
 import { StoreItemGrid } from "./Deals";
 import "../styles/components/DealSearcher.css";
 
@@ -38,22 +39,33 @@ export default function DealSearcher({ stores, results }) {
   }
 
   return (
-    <section className="deals-container deals-container-user" aria-labelledby="deal-search-title">
-      <h2 id="deal-search-title">Deal searcher</h2>
+    <section className="deals-container deals-container-user dash-panel" aria-labelledby="deal-search-title">
+      <header className="dash-panel-header deals-header">
+        <span className="dash-icon" data-tone="teal"><FiSearch aria-hidden="true" /></span>
+        <div>
+          <h2 id="deal-search-title">Deal searcher</h2>
+          <p className="dash-note">Compare product offers across all three chains</p>
+        </div>
+      </header>
+
       <form className="search-bar" role="search" onSubmit={submit}>
-        <input
-          type="search"
-          aria-label="Product name"
-          placeholder="Example: мляко, хляб…"
-          value={input}
-          onChange={(event) => {
-            setInput(event.target.value);
-            setError("");
-          }}
-          className="search-input"
-        />
+        <div className="deal-search-input-wrap">
+          <FiSearch aria-hidden="true" className="deal-search-icon" />
+          <input
+            type="search"
+            aria-label="Product name"
+            placeholder="Example: мляко, хляб, кафе…"
+            value={input}
+            onChange={(event) => {
+              setInput(event.target.value);
+              setError("");
+            }}
+            className="search-input"
+          />
+        </div>
         <button type="submit" className="search-button">Search</button>
       </form>
+
       <div className="deals-content" role="region" aria-label="Deal search results" tabIndex={0}>
         {error && <p className="deal-empty-state" role="alert">{error}</p>}
         {!error && (

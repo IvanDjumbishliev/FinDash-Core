@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { FiArrowUpRight, FiShoppingCart } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import api from "../api";
 import Deals from "../components/Deals";
 import DealSearcher from "../components/DealSearcher";
@@ -31,10 +33,35 @@ export default function Promotions() {
     return () => controller.abort();
   }, []);
 
+  const totalLoaded = stores.reduce((sum, { id }) => sum + (results[id]?.items?.length || 0), 0);
+
   return (
-    <div className="promotions-container fade-in">
-      <Deals stores={stores} results={results} />
-      <DealSearcher stores={stores} results={results} />
-    </div>
+    <main className="dashboard-shell promotions-page fade-in">
+      <header className="page-hero promotions-hero">
+        <div>
+          <span className="eyebrow">03 / Live Retail Market Feed</span>
+          <h1>Supermarket promotions</h1>
+          <p>
+            Inspect live promotional feeds across Sofia retail chains or query every catalog simultaneously.
+          </p>
+        </div>
+        <div className="promotions-hero-actions">
+          {totalLoaded > 0 && (
+            <span className="promotions-live-pill tabular-nums">
+              <span className="live-dot" aria-hidden="true" />
+              {totalLoaded} offers indexed
+            </span>
+          )}
+          <Link to="/grocery" className="dash-button dash-primary">
+            <FiShoppingCart aria-hidden="true" /> Run basket solver <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+      </header>
+
+      <div className="promotions-container">
+        <Deals stores={stores} results={results} />
+        <DealSearcher stores={stores} results={results} />
+      </div>
+    </main>
   );
 }

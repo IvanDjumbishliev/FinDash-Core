@@ -165,13 +165,17 @@ export default function GroceryOptimizer() {
   }
 
   const expanded = dropdown && term.length >= 2;
-  return <main className="grocery-page">
+  return <main className="grocery-page fade-in">
     <header className="grocery-hero">
-      <div className="grocery-hero-icon"><FiShoppingCart aria-hidden="true" /></div>
-      <div><h1>Grocery basket optimizer</h1>
-        <p>Build your list and compare the cost of buying whole packs across retailers.</p>
-        <Link className="dash-link" to="/promotions">Browse promotions</Link></div>
-      <div className="grocery-hero-stores">{retailerIds.map((id) => <RetailerMark key={id} id={id} />)}</div>
+      <div>
+        <span className="eyebrow">04 / Retail Arbitrage Solver</span>
+        <h1>Grocery basket optimizer</h1>
+        <p>Build your list and solve whole-package optimal splits across live supermarket catalogs.</p>
+      </div>
+      <div className="grocery-hero-stores">
+        {retailerIds.map((id) => <RetailerMark key={id} id={id} />)}
+        <Link className="dash-button" to="/promotions">Browse promotions</Link>
+      </div>
     </header>
 
     <div className="grocery-builder-layout">

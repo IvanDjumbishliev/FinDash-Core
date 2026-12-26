@@ -1,15 +1,33 @@
-.promotions-container {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
-    gap: 1.25rem;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
+.promotions-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
-@media (max-width: 800px) {
-    .promotions-container {
-        grid-template-columns: minmax(0, 1fr);
-    }
+.promotions-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--signal-border);
+  background: var(--signal-surface);
+  color: var(--signal);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.promotions-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+@media (max-width: 880px) {
+  .promotions-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,127 +1,203 @@
 .deals-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    min-width: 0;
-    height: clamp(25rem, 76vh, 48rem);
-    padding: clamp(0.75rem, 2vw, 1.5rem);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
-    background: var(--panel, white);
-    box-shadow: 0 12px 36px rgba(71, 78, 104, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  height: clamp(28rem, 75vh, 48rem);
 }
 
-.deals-container h2 {
-    color: var(--ink, #101828);
-    font-size: clamp(1.35rem, 3vw, 2rem);
-    line-height: 1.2;
+.deals-header {
+  margin-bottom: 0;
 }
 
 .deal-store-picker {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--field-surface);
+  border: 1px solid var(--border-subtle);
 }
 
 .deal-store-picker .button {
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    height: 3.75rem;
-    padding: 0.35rem;
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 3.1rem;
+  padding: 0.35rem 0.55rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition: all var(--transition-fast);
+}
+
+.deal-store-picker .button:hover {
+  background: var(--accent-surface);
 }
 
 .deal-store-picker .button.active {
-    border-color: var(--violet, #6d5dfc);
-    background: var(--accent-surface);
-    box-shadow: inset 0 0 0 1px var(--violet, #6d5dfc);
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .deal-store-picker img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 2.85rem;
-    object-fit: contain;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 2.05rem;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.deal-store-count {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 0.63rem;
+  color: var(--muted);
+}
+
+.deal-store-picker .button.active .deal-store-count {
+  color: var(--signal);
+  font-weight: 700;
 }
 
 .deals-content {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scrollbar-gutter: stable;
-    padding: 0.25rem 0.35rem 0.5rem 0.15rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding: 2px 4px 6px 0;
 }
 
 .deal-items-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
-    gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 162px), 1fr));
+  gap: 10px;
 }
 
 .deal-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.deal-card:hover {
+  border-color: var(--border-color);
+  transform: translateY(-2px);
+}
+
+.deal-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 8.2rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.55rem;
 }
 
 .deal-card-image {
-    width: 100%;
-    height: 8.5rem;
-    background: var(--white);
-    padding: 0.5rem;
-    object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-normal);
+}
+
+.deal-card:hover .deal-card-image {
+  transform: scale(1.03);
+}
+
+.deal-card-placeholder {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f4f4f5;
+  color: #71717a;
 }
 
 .deal-card-copy {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    padding: 0.75rem;
-    overflow-wrap: anywhere;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.7rem 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.deal-store-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
 }
 
 .deal-name {
-    color: var(--ink);
-    font-weight: 650;
-    line-height: 1.35;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.32;
 }
 
 .deal-card-prices {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .deal-value {
-    color: var(--price-text);
-    background: var(--price-surface);
-    border-radius: 8px;
-    padding: 0.25rem 0.5rem;
-    font-weight: 800;
+  color: var(--signal);
+  background: var(--signal-surface);
+  border: 1px solid var(--signal-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .deal-savings {
-    color: var(--price-text);
-    font-size: 0.85rem;
-    font-weight: 700;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #0a0a0c;
+  color: #34d399;
+  font-size: 0.69rem;
+  font-weight: 700;
 }
 
 .deal-empty-state {
-    padding: 0.75rem;
-    border-radius: 10px;
-    background: var(--accent-surface);
-    color: var(--muted);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-color);
+  background: var(--field-surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.deal-empty-state a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
 }

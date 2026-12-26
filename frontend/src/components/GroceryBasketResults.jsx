@@ -40,6 +40,40 @@ PriceCard.propTypes = {
   highlight: PropTypes.bool,
 };
 
+function ArbitrageSpreadMeter({ savings, recommended, currency }) {
+  const refTotal = Number(savings?.reference_total);
+  const optTotal = Number(recommended?.estimated_total);
+  if (!Number.isFinite(refTotal) || !Number.isFinite(optTotal) || refTotal <= 0 || optTotal > refTotal) return null;
+  const optRatio = Math.max(12, Math.round((optTotal / refTotal) * 100));
+  const savedPct = Math.max(0, ((refTotal - optTotal) / refTotal) * 100).toFixed(1);
+
+  return (
+    <div className="grocery-spread-meter" aria-hidden="true">
+      <div className="grocery-spread-head">
+        <span>ARBITRAGE SPREAD · SINGLE-STORE BASELINE VS OPTIMAL SPLIT</span>
+        <strong>−{savedPct}% ({money(savings.estimated_savings, currency)})</strong>
+      </div>
+      <div className="grocery-spread-bars">
+        <div className="grocery-spread-row">
+          <span>{retailers[savings.reference_retailer]?.name || "Reference"} baseline</span>
+          <div className="grocery-spread-track"><i className="spread-ref" style={{ width: "100%" }} /></div>
+          <span>{money(refTotal, currency)}</span>
+        </div>
+        <div className="grocery-spread-row">
+          <span>FinDash optimal basket</span>
+          <div className="grocery-spread-track"><i className="spread-opt" style={{ width: `${optRatio}%` }} /></div>
+          <strong>{money(optTotal, currency)}</strong>
+        </div>
+      </div>
+    </div>
+  );
+}
+ArbitrageSpreadMeter.propTypes = {
+  savings: PropTypes.object,
+  recommended: PropTypes.object,
+  currency: PropTypes.string.isRequired,
+};
+
 function Checklist({ basket, result }) {
   const [checked, setChecked] = useState({});
   if (!basket?.lines.length) return <p className="grocery-muted">There are no matched packages to add to the checklist.</p>;
@@ -82,7 +116,10 @@ export default function GroceryBasketResults({ result }) {
       <div><h2 id="grocery-results-heading">Basket comparison</h2>
         <p className="grocery-muted">Estimated costs from advertised offers · {displayDate(result.as_of.slice(0, 10))}</p></div>
     </div>
-    <p>{result.explanation}</p>
+    <p className="grocery-explanation">{result.explanation}</p>
+
+    <ArbitrageSpreadMeter savings={savings} recommended={recommended} currency={currency} />
+
     <div className="grocery-price-grid">
       <PriceCard title="Lowest estimated single-store basket" basket={lowestSingle} currency={currency} />
       {multi && <PriceCard title={multi.retailers_used.length > 1 ? "Optimized multi-store basket" : "Optimized basket · multiple stores allowed"}
