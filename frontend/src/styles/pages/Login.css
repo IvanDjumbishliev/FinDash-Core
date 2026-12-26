@@ -1,31 +1,14 @@
-.main-container {
-  background-color: var(--background-color);
-  min-height: 100vh;
+.auth-clean-form {
+  animation: authFadeSlide 0.35s var(--ease-out-expo);
 }
 
-.card {
-  margin-top: var(--spacing-xl);
-  animation: slideIn 0.4s ease-out;
-}
-
-@keyframes slideIn {
+@keyframes authFadeSlide {
   from {
-    transform: translateY(-20px);
     opacity: 0;
+    transform: translateY(8px);
   }
   to {
-    transform: translateY(0);
     opacity: 1;
+    transform: translateY(0);
   }
-}
-
-/* Login-specific link styles */
-.text-center a {
-  color: var(--violet);
-  text-decoration: underline;
-  transition: color var(--transition-fast);
-}
-
-.text-center a:hover {
-  color: var(--link-hover);
 }
