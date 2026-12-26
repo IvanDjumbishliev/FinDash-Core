@@ -1,39 +1,78 @@
 :root {
   color-scheme: light;
-  --ink: #101828;
-  --muted: #667085;
-  --violet: #5b49de;
-  --surface: #ffffff;
-  --field-surface: #fafbfc;
-  --accent-surface: #f5f6ff;
-  --panel: rgba(255, 255, 255, 0.92);
-  --page: #f4f7fb;
-  --header-surface: rgba(244, 247, 251, 0.82);
-  --footer-surface: rgba(255, 255, 255, 0.72);
-  --border-subtle: #e6e8ef;
-  --link-color: #1c5b9b;
-  --link-hover: #2069a5;
-  --price-surface: #fff0f2;
-  --price-text: #a82135;
 
-  /* Colors */
-  --primary-color: #5b49de;
-  --hover-primary-color: #5141c7;
-  --secondary-color: #6c757d;
-  --background-color: #f8f9fa;
-  --text-color: #212529;
-  --border-color: #dee2e6;
-  --success-color: #28a745;
-  --error-color: #dc3545;
+  /* Swiss Paper & Obsidian Minimalist Palette */
+  --page: #f6f6f3;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f0f0ec;
+  --field-surface: #fafaf8;
+  --panel: #ffffff;
+  --rail-surface: #fbfbf9;
+  --header-surface: rgba(246, 246, 243, 0.86);
+  --footer-surface: transparent;
+
+  /* Ink & Hierarchy */
+  --ink: #0a0a0c;
+  --ink-soft: #27272a;
+  --muted: #6b6b73;
+  --muted-subtle: #9ca3af;
+
+  /* Signature Fintech Signal: Emerald Arbitrage + Obsidian Authority */
+  --signal: #059669;
+  --signal-bright: #10b981;
+  --signal-surface: rgba(16, 185, 129, 0.09);
+  --signal-border: rgba(5, 150, 105, 0.24);
+  --signal-glow: rgba(16, 185, 129, 0.22);
+
+  /* Obsidian Action Tokens */
+  --cta-bg: #0a0a0c;
+  --cta-fg: #ffffff;
+  --cta-hover: #222226;
+
+  /* Secondary Semantic Signals (Restrained) */
+  --rose: #dc2626;
+  --rose-surface: rgba(220, 38, 38, 0.07);
+  --rose-border: rgba(220, 38, 38, 0.2);
+  --amber: #b45309;
+  --amber-surface: rgba(217, 119, 6, 0.09);
+
+  /* Hairline Architectural Borders */
+  --border-subtle: #e5e5e0;
+  --border-color: #d6d6d0;
+  --border-strong: #0a0a0c;
+
+  /* Compatibility Aliases */
+  --violet: var(--signal);
+  --violet-glow: var(--signal-glow);
+  --teal: var(--signal);
+  --teal-surface: var(--signal-surface);
+  --teal-border: var(--signal-border);
+  --accent-surface: #f0f1ee;
+  --accent-surface-strong: #e5e7e2;
+  --primary-color: #0a0a0c;
+  --hover-primary-color: #242429;
+  --primary-gradient: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  --secondary-color: var(--muted);
+  --background-color: transparent;
+  --text-color: var(--ink);
+  --link-color: var(--ink);
+  --link-hover: var(--signal);
+  --success-color: var(--signal);
+  --error-color: var(--rose);
+  --danger-color: var(--rose);
+  --price-surface: var(--signal-surface);
+  --price-text: var(--signal);
   --white: #ffffff;
 
-  /* Typography */
-  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-size-small: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-large: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-xxl: 2rem;
+  /* Typography: Crisp Geometric Sans + Precision Monospace Figures */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --font-size-small: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-large: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-xxl: 1.875rem;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -42,42 +81,85 @@
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
 
-  /* Border Radius */
-  --border-radius-sm: 0.25rem;
-  --border-radius-md: 0.5rem;
-  --border-radius-lg: 1rem;
+  /* Precision Radii (Crisp architectural corners, not bubbly) */
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 14px;
+  --border-radius-xl: 18px;
 
-  /* Transitions */
-  --transition-fast: 150ms ease-in-out;
-  --transition-normal: 250ms ease-in-out;
-  
-  /* Box Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Whisper-light Architectural Elevation */
+  --shadow-sm: 0 1px 2px rgba(10, 10, 12, 0.04);
+  --shadow-md: 0 6px 20px -6px rgba(10, 10, 12, 0.07), 0 1px 2px rgba(10, 10, 12, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(10, 10, 12, 0.12), 0 2px 6px rgba(10, 10, 12, 0.05);
+  --shadow-primary: 0 4px 12px rgba(10, 10, 12, 0.16);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #ebeff7;
-  --muted: #aeb9ce;
-  --violet: #b2a7ff;
-  --surface: #1c2436;
-  --field-surface: #131b2c;
-  --accent-surface: #272747;
-  --panel: rgba(28, 36, 54, 0.92);
-  --page: #101625;
-  --header-surface: rgba(16, 22, 37, 0.88);
-  --footer-surface: rgba(22, 30, 47, 0.88);
-  --border-subtle: #303a51;
-  --border-color: #49556e;
-  --background-color: #151d2e;
-  --text-color: var(--ink);
+
+  /* Carbon Terminal Minimalist Palette */
+  --page: #08090a;
+  --surface: #101113;
+  --surface-elevated: #16181b;
+  --surface-subtle: #181a1e;
+  --field-surface: #0c0d0f;
+  --panel: #101113;
+  --rail-surface: #0b0c0e;
+  --header-surface: rgba(8, 9, 10, 0.86);
+  --footer-surface: transparent;
+
+  --ink: #f4f4f6;
+  --ink-soft: #d4d4d8;
+  --muted: #8a8f98;
+  --muted-subtle: #575b63;
+
+  --signal: #10b981;
+  --signal-bright: #34d399;
+  --signal-surface: rgba(16, 185, 129, 0.12);
+  --signal-border: rgba(52, 211, 153, 0.26);
+  --signal-glow: rgba(16, 185, 129, 0.25);
+
+  --cta-bg: #f4f4f6;
+  --cta-fg: #09090b;
+  --cta-hover: #ffffff;
+
+  --rose: #f87171;
+  --rose-surface: rgba(248, 113, 113, 0.12);
+  --rose-border: rgba(248, 113, 113, 0.25);
+  --amber: #fbbf24;
+  --amber-surface: rgba(251, 191, 36, 0.12);
+
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-color: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.35);
+
+  --violet: var(--signal-bright);
+  --violet-glow: var(--signal-glow);
+  --teal: var(--signal-bright);
+  --teal-surface: var(--signal-surface);
+  --teal-border: var(--signal-border);
+  --accent-surface: rgba(255, 255, 255, 0.055);
+  --accent-surface-strong: rgba(255, 255, 255, 0.1);
+  --primary-color: #f4f4f6;
+  --hover-primary-color: #ffffff;
+  --primary-gradient: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
   --secondary-color: var(--muted);
-  --link-color: #9acaff;
-  --link-hover: #c1ddff;
-  --success-color: #75d99a;
-  --error-color: #ff8f9a;
-  --price-surface: #422736;
-  --price-text: #ffb2bd;
+  --text-color: var(--ink);
+  --link-color: var(--ink);
+  --link-hover: var(--signal-bright);
+  --success-color: var(--signal-bright);
+  --error-color: var(--rose);
+  --danger-color: var(--rose);
+  --price-surface: var(--signal-surface);
+  --price-text: var(--signal-bright);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.75);
+  --shadow-primary: 0 4px 16px rgba(255, 255, 255, 0.1);
 }

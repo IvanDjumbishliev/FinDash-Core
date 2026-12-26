@@ -8,9 +8,12 @@ body {
   font-family: var(--font-family);
   font-size: var(--font-size-base);
   line-height: 1.5;
-  color: var(--text-color);
-  background-color: var(--background-color);
+  color: var(--ink);
+  background-color: var(--page);
   min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
 }
 
 button {
@@ -29,6 +32,19 @@ a {
   text-decoration: none;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Utility Classes */
 .text-center { text-align: center; }
 .mt-2 { margin-top: var(--spacing-md); }
@@ -36,10 +52,16 @@ a {
 .p-2 { padding: var(--spacing-md); }
 
 .fade-in {
-  animation: fadeIn 0.3s ease-in;
+  animation: fadeIn 0.35s var(--ease-out-expo);
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
