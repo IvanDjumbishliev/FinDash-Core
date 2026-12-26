@@ -6,15 +6,40 @@ import { useTheme } from "../theme";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
+const EXECUTIVE_PALETTE_LIGHT = [
+  "#0a0a0c", // Obsidian
+  "#059669", // Signal Emerald
+  "#3f3f46", // Graphite
+  "#10b981", // Mint
+  "#71717a", // Zinc
+  "#0f766e", // Deep Teal
+  "#a1a1aa", // Stone
+  "#34d399", // Bright Mint
+  "#52525b", // Iron
+  "#d4d4d8", // Silver
+];
+
+const EXECUTIVE_PALETTE_DARK = [
+  "#10b981", // Signal Emerald
+  "#f4f4f6", // Ivory
+  "#34d399", // Mint
+  "#a1a1aa", // Silver
+  "#059669", // Forest
+  "#71717a", // Zinc
+  "#6ee7b7", // Pale Mint
+  "#52525b", // Graphite
+  "#d4d4d8", // Chalk
+  "#3f3f46", // Carbon
+];
+
 const PieChart = ({ transactions, currency }) => {
-  // The canvas needs resolved colors and a redraw when the theme changes.
-  useTheme();
+  const { theme } = useTheme() || {};
   if (!transactions || transactions.length === 0) {
     return (
-      <div className="chart-container">
+      <div className="chart-container dash-panel">
         <h2 className="chart-title">Expense Overview</h2>
-        <div className="chart-wrapper">
-          <p className="text-center">
+        <div className="chart-wrapper chart-empty-wrap">
+          <p className="dash-empty text-center">
             No expense data available yet. Add some transactions to see your
             spending breakdown.
           </p>
@@ -23,115 +48,91 @@ const PieChart = ({ transactions, currency }) => {
     );
   }
 
-  const possibleColors = [
-    "rgba(28, 28, 72, 1)", // Muted Midnight Blue
-    "rgba(41, 51, 61, 1)", // Deep Slate Gray
-    "rgba(66, 99, 146, 1)", // Soft Steel Blue
-    "rgba(87, 135, 125, 1)", // Gentle Pine Green
-    "rgba(124, 165, 115, 1)", // Mossy Green
-    "rgba(189, 204, 99, 1)", // Muted Lemon Yellow
-    "rgba(224, 206, 149, 1)", // Soft Sand Beige
-    "rgba(197, 145, 91, 1)", // Matte Copper
-    "rgba(199, 111, 107, 1)", // Earthy Coral
-    "rgba(180, 142, 157, 1)", // Dusty Rose
-    "rgba(160, 112, 186, 1)", // Subtle Mauve
-    "rgba(117, 76, 148, 1)", // Matte Amethyst
-    "rgba(77, 62, 102, 1)", // Smoky Violet
-    "rgba(64, 61, 85, 1)", // Charcoal Purple
-    "rgba(41, 41, 56, 1)", // Ashy Deep Gray
-  ];
-
-  function makeBackgroundColors(transactionsSet) {
-    const transactionCategories = Array.from(transactionsSet);
-    let dictionary = {};
-
-    transactionCategories.forEach((category, index) => {
-      dictionary[category] = possibleColors[index % possibleColors.length];
-    });
-
-    return dictionary;
-  }
-
-  const transactionsSet = new Set(
-    transactions.map((transaction) => transaction.category)
+  const activePalette = theme === "dark" ? EXECUTIVE_PALETTE_DARK : EXECUTIVE_PALETTE_LIGHT;
+  const categories = Array.from(new Set(transactions.map((t) => t.category)));
+  const colorMap = Object.fromEntries(
+    categories.map((cat, idx) => [cat, activePalette[idx % activePalette.length]])
   );
-  const backgroundColors = makeBackgroundColors(transactionsSet);
-  const x = transactions.map(
-    (transaction) => backgroundColors[transaction.category]
-  );
+  const segmentColors = transactions.map((t) => colorMap[t.category]);
 
-  const palette = getComputedStyle(document.documentElement);
-  const labelColor = palette.getPropertyValue("--ink").trim();
-  const surfaceColor = palette.getPropertyValue("--surface").trim();
+  const styles = getComputedStyle(document.documentElement);
+  const labelColor = styles.getPropertyValue("--ink").trim() || "#0a0a0c";
+  const surfaceColor = styles.getPropertyValue("--surface").trim() || "#ffffff";
+  const fontFamily = styles.getPropertyValue("--font-family").trim() || "system-ui, sans-serif";
 
   const chartData = {
-    labels: [...transactions.map((transaction) => transaction.category)],
+    labels: transactions.map((t) => t.category),
     datasets: [
       {
-        data: [...transactions.map((transaction) => transaction.amount)],
-        backgroundColor: x,
+        data: transactions.map((t) => t.amount),
+        backgroundColor: segmentColors,
         borderColor: surfaceColor,
-        borderWidth: 1,
+        borderWidth: 2,
+        hoverOffset: 6,
       },
     ],
   };
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
+    cutout: "68%",
     plugins: {
       legend: {
         position: "right",
         labels: {
           font: {
-            size: 14,
-            family: "Arial",
+            size: 12,
+            weight: "500",
+            family: fontFamily,
           },
           color: labelColor,
-          padding: 20,
+          padding: 14,
           usePointStyle: true,
-          generateLabels: function (chart) {
-            const data = chart.data;
-            let uniqueLabels = new Set();
-            let result = [];
-
+          pointStyle: "rectRounded",
+          generateLabels(chart) {
+            const { data } = chart;
+            const seen = new Set();
+            const items = [];
             if (data.labels.length && data.datasets.length) {
               data.labels.forEach((label, i) => {
-                if (!uniqueLabels.has(label)) {
-                  uniqueLabels.add(label);
-                  result.push({
-                    text: `${label}: ${money(data.datasets[0].data[i], currency)}`,
-                  fontColor: labelColor,
+                if (!seen.has(label)) {
+                  seen.add(label);
+                  items.push({
+                    text: `${label} · ${money(data.datasets[0].data[i], currency)}`,
+                    fontColor: labelColor,
                     fillStyle: data.datasets[0].backgroundColor[i],
                     hidden: false,
-                    lineCap: "round",
-                    lineDash: [],
-                    lineDashOffset: 0,
-                    lineJoin: "round",
-                    lineWidth: 3,
+                    lineWidth: 0,
                     strokeStyle: data.datasets[0].backgroundColor[i],
-                    pointStyle: "circle",
+                    pointStyle: "rectRounded",
                     index: i,
                   });
                 }
               });
-              return result;
             }
-            return [];
+            return items;
           },
         },
       },
-      title: {
-        display: true,
-        text: "Expense Distribution",
-        color: labelColor,
-        font: {
-          size: 16,
+      tooltip: {
+        backgroundColor: surfaceColor,
+        titleColor: labelColor,
+        bodyColor: labelColor,
+        borderColor: "rgba(128, 128, 128, 0.25)",
+        borderWidth: 1,
+        padding: 10,
+        cornerRadius: 8,
+        callbacks: {
+          label(context) {
+            return ` ${context.label}: ${money(context.raw, currency)}`;
+          },
         },
       },
     },
   };
 
-  return <Chart chartData={chartData} options={options} />;
+  return <Chart chartData={chartData} options={options} subtitle={currency ? `${currency} allocation` : undefined} />;
 };
 
 export default PieChart;

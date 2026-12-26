@@ -1,69 +1,72 @@
-.transaction-form {
-  background-color: var(--surface);
-  padding: var(--spacing-xl);
-  border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-md);
-}
-
-.transaction-form h1 {
-  color: var(--violet);
-  margin-bottom: var(--spacing-xl);
-}
-
 .transaction-form form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 12px;
+}
+
+.tx-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(88px, 0.85fr);
+  gap: 8px;
+}
+
+.tx-field {
+  display: grid;
+  gap: 5px;
 }
 
 .transaction-form label {
-  font-weight: 500;
-  margin-bottom: var(--spacing-xs);
-  display: block;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .transaction-form input,
 .transaction-form select,
 .transaction-form textarea {
   width: 100%;
-  padding: var(--spacing-sm);
+  min-height: 38px;
+  padding: 7px 11px;
   border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-sm);
-  font-size: var(--font-size-base);
-  transition: border-color var(--transition-fast);
+  border-radius: 8px;
+  background: var(--field-surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .transaction-form input:focus,
 .transaction-form select:focus,
 .transaction-form textarea:focus {
   outline: none;
-  border-color: var(--violet);
+  border-color: var(--ink);
+  background: var(--surface);
 }
 
 .transaction-form textarea {
-  min-height: 100px;
+  min-height: 68px;
   resize: vertical;
 }
 
 .invisi-btn {
-  background-color: var(--primary-color);
-  color: var(--white);
-  padding: var(--spacing-md);
+  height: 38px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  padding: 0 14px;
   border: none;
-  border-radius: var(--border-radius-sm);
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  margin-top: var(--spacing-md);
-  transition: all var(--transition-fast);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 650;
+  margin-top: 2px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.invisi-btn:hover {
-  background-color: var(--link-hover);
+.invisi-btn:hover:not(:disabled) {
+  background: var(--cta-hover);
+  transform: translateY(-1px);
 }
 
-.invisi-btn:active{
-  opacity: 0.9;
+.invisi-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
-
-
-

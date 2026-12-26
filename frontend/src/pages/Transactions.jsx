@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { FiChevronLeft, FiChevronRight, FiLayers } from "react-icons/fi";
 import api from "../api";
 import { DashboardError, DashboardLoading } from "../components/DashboardFeedback";
 import CategoryManager from "../components/CategoryManager";
@@ -76,32 +77,63 @@ export default function Transactions() {
   }
 
   return (
-    <div className="transactions-page">
+    <div className="transactions-page dashboard-shell">
+      <header className="page-hero transactions-hero">
+        <div>
+          <span className="eyebrow">02 / Statement &amp; Spend Ledger</span>
+          <h1>Transactions &amp; categories</h1>
+          <p>Log manual entries, import bank statements with duplicate protection, and maintain custom rules.</p>
+        </div>
+        <div className="dash-actions transaction-import">
+          <PDFEnter categories={categories} onImported={() => { setOffset(0); refresh(); }} />
+        </div>
+      </header>
+
       <div className="transactions-container">
         <aside className="form-sidebar">
           {categoryError && <DashboardError onRetry={refresh}>Could not load custom categories.</DashboardError>}
           <TransactionForm categories={categories} onTransactionAdded={() => { setOffset(0); refresh(); }} />
           <CategoryManager categories={categories} onChange={refresh} />
         </aside>
+
         <main className="transactions-main">
-          <div className="dash-actions transaction-import">
-            <PDFEnter categories={categories} onImported={() => { setOffset(0); refresh(); }} />
-          </div>
-          <div className="transactions-content">
-            <p role="status">{notice}</p>
+          <div className="transactions-content dash-panel">
+            <p className="dash-notice" role="status">{notice}</p>
             {!current ? <DashboardLoading label="Loading transactions" /> : current.failed
               ? <DashboardError onRetry={refresh}>Could not load transactions.</DashboardError>
               : current.data.results.length ? <>
-                <TransactionList categories={categories} onReassign={reassign} transactions={current.data.results} handleDelete={handleDelete} deleting={deleting} />
+                <TransactionList
+                  categories={categories}
+                  onReassign={reassign}
+                  transactions={current.data.results}
+                  handleDelete={handleDelete}
+                  deleting={deleting}
+                  totalCount={current.data.count}
+                />
                 <nav className="transaction-pagination dash-actions" aria-label="Transaction pages">
                   <button type="button" className="dash-button" disabled={!offset}
-                    onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>Previous</button>
-                  <span>{offset + 1}–{offset + current.data.results.length} of {current.data.count}</span>
+                    onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>
+                    <FiChevronLeft aria-hidden="true" /> Previous
+                  </button>
+                  <span className="transaction-page-indicator tabular-nums">
+                    {offset + 1}–{offset + current.data.results.length} of {current.data.count}
+                  </span>
                   <button type="button" className="dash-button" disabled={!current.data.next}
-                    onClick={() => setOffset(offset + PAGE_SIZE)}>Next</button>
+                    onClick={() => setOffset(offset + PAGE_SIZE)}>
+                    Next <FiChevronRight aria-hidden="true" />
+                  </button>
                 </nav>
-              </> : <div><h2>All Transactions</h2><p className="dash-empty">Record a transaction or import a statement to get started.</p></div>}
+              </> : (
+                <div className="transactions-empty-state">
+                  <div className="dash-panel-header">
+                    <span className="dash-icon"><FiLayers aria-hidden="true" /></span>
+                    <h2>All Transactions</h2>
+                  </div>
+                  <p className="dash-empty">Record a transaction or import a statement to get started.</p>
+                </div>
+              )}
           </div>
+
           <ExpenseBreakdown revision={revision} />
         </main>
       </div>

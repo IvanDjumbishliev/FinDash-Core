@@ -1,7 +1,8 @@
-import CategoryOptions from "./CategoryOptions";
-import PropTypes from "prop-types";
 import { useState } from "react";
+import PropTypes from "prop-types";
+import { FiPlusCircle } from "react-icons/fi";
 import api from "../api";
+import CategoryOptions from "./CategoryOptions";
 import "../styles/components/TransactionForm.css";
 
 function TransactionForm({ onTransactionAdded, categories }) {
@@ -40,52 +41,66 @@ function TransactionForm({ onTransactionAdded, categories }) {
   }
 
   return (
-    <div className="transaction-form">
-      <h1>Transaction Form</h1>
+    <section className="transaction-form dash-panel" aria-labelledby="tx-form-heading">
+      <header className="dash-panel-header">
+        <span className="dash-icon"><FiPlusCircle aria-hidden="true" /></span>
+        <h2 id="tx-form-heading">New transaction</h2>
+      </header>
       <form onSubmit={handleSubmit}>
-        <label htmlFor="amount">Amount</label>
-        <input
-          type="number"
-          id="amount"
-          name="amount"
-          step="0.01"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          required
-        />
+        <div className="tx-form-row">
+          <div className="tx-field">
+            <label htmlFor="amount">Amount</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              step="0.01"
+              placeholder="-24.50"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              required
+            />
+          </div>
+          <div className="tx-field tx-currency-field">
+            <label htmlFor="currency">Currency</label>
+            <select
+              id="currency"
+              name="currency"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              required
+            >
+              <option value="BGN">BGN</option>
+              <option value="EUR">EUR</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
 
-        <label htmlFor="category">Category</label>
-        <select
-          id="category"
-          name="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          required
-        >
-          <CategoryOptions categories={categories} />
-        </select>
+        <div className="tx-field">
+          <label htmlFor="category">Category</label>
+          <select
+            id="category"
+            name="category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            required
+          >
+            <CategoryOptions categories={categories} />
+          </select>
+        </div>
 
-        <label htmlFor="currency">Currency</label>
-        <select
-          id="currency"
-          name="currency"
-          value={currency}
-          onChange={(e) => setCurrency(e.target.value)}
-          required
-        >
-          <option value="BGN">BGN</option>
-          <option value="EUR">EUR</option>
-          <option value="USD">USD</option>
-        </select>
-
-        <label htmlFor="description">Description</label>
-        <textarea
-          id="description"
-          name="description"
-          rows="3"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        ></textarea>
+        <div className="tx-field">
+          <label htmlFor="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="2"
+            placeholder="Merchant, note, or receipt detail…"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
 
         {feedback && <p className={feedback.error ? "dash-error" : "dash-notice"} role={feedback.error ? "alert" : "status"}>
           {feedback.message}
@@ -94,7 +109,7 @@ function TransactionForm({ onTransactionAdded, categories }) {
           {busy ? "Saving…" : "Submit"}
         </button>
       </form>
-    </div>
+    </section>
   );
 }
 
