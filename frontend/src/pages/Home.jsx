@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { FiActivity, FiShoppingCart, FiSliders } from "react-icons/fi";
+import { FiArrowUpRight, FiShoppingCart, FiSliders } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import api, { currentAccount } from "../api";
 import PDF_enter from "../components/PDFEnter";
 import { DashboardError, DashboardLoading } from "../components/DashboardFeedback";
-import { DashboardCard, DashboardDataCard } from "../components/DashboardWidgets";
+import { AnimatedMoney, DashboardCard, DashboardDataCard } from "../components/DashboardWidgets";
 import { dashboardSections, defaultWidgets, readWidgets, saveWidgets, widgets } from "../dashboard";
 import { latestRecommendation } from "../groceryDraft";
 import { displayDate, money } from "../format";
@@ -53,13 +54,15 @@ export default function Home() {
   }
 
   const current = result?.key === key ? result : null;
+  const primaryFlow = current?.data?.activity?.[0];
+  const dealsCount = current?.data?.deals?.length ?? 0;
 
   return <main className="dashboard-shell dash-home">
-    <header className="dash-hero">
-      <div>
-        <span className="dash-hero-icon"><FiActivity aria-hidden="true" /> Overview</span>
+    <header className="page-hero dash-hero">
+      <div className="dash-hero-copy">
+        <span className="eyebrow">01 / Capital &amp; Retail Arbitrage</span>
         <h1>{current?.data?.username ? `Welcome back, ${current.data.username}` : "Your financial dashboard"}</h1>
-        <p>Track recorded activity and see what’s ahead.</p>
+        <p>Audit recorded cash flow and convert everyday household spending into optimized retail baskets.</p>
       </div>
       <div className="dash-actions">
         <button className="dash-button" onClick={() => { setNotice(""); preferences.current.showModal(); }}>
@@ -72,21 +75,68 @@ export default function Home() {
       </div>
     </header>
 
+    {/* Kinetic Product Thesis Pipeline: Ledger -> Market Radar -> Basket Solver */}
+    <section className="conduit-strip" aria-label="FinDash cash flow to retail arbitrage pipeline">
+      <Link to="/transactions" className="conduit-step">
+        <span className="conduit-index">01 · LEDGER</span>
+        <strong className="tabular-nums">
+          {primaryFlow ? `${money(primaryFlow.expenses, primaryFlow.currency)} outflow` : "Record or import"}
+        </strong>
+        <small>Bank statements &amp; category rules</small>
+      </Link>
+
+      <div className="conduit-bridge" aria-hidden="true">
+        <svg viewBox="0 0 80 16" fill="none">
+          <path d="M0 8 H80" className="bridge-track" />
+          <path d="M0 8 H80" className="bridge-pulse" />
+        </svg>
+      </div>
+
+      <Link to="/promotions" className="conduit-step">
+        <span className="conduit-index">02 · LIVE RADAR</span>
+        <strong className="tabular-nums">
+          {dealsCount > 0 ? `${dealsCount} highlighted promos` : "3 chains indexed"}
+        </strong>
+        <small>Kaufland · Lidl · Фантастико</small>
+      </Link>
+
+      <div className="conduit-bridge" aria-hidden="true">
+        <svg viewBox="0 0 80 16" fill="none">
+          <path d="M0 8 H80" className="bridge-track" />
+          <path d="M0 8 H80" className="bridge-pulse bridge-pulse-delayed" />
+        </svg>
+      </div>
+
+      <Link to="/grocery" className="conduit-step conduit-step-accent">
+        <span className="conduit-index">
+          <span className="live-dot" aria-hidden="true" /> 03 · ARBITRAGE SOLVER
+        </span>
+        <strong className="tabular-nums">
+          {recommendation?.total != null
+            ? `${money(recommendation.total, recommendation.currency)} optimal split`
+            : "Run basket solver"}
+        </strong>
+        <small>Whole-pack multi-store optimization <FiArrowUpRight aria-hidden="true" /></small>
+      </Link>
+    </section>
+
     <dialog ref={preferences} className="dash-dialog" aria-labelledby="widget-preferences"
       onClose={(event) => event.currentTarget.querySelector("form").reset()}>
       <form onSubmit={(event) => {
         event.preventDefault();
         apply(new FormData(event.currentTarget).getAll("widget"));
       }}>
+        <span className="eyebrow">Workspace layout</span>
         <h2 id="widget-preferences">Customize dashboard</h2>
-        <p className="dash-note">Choose which widgets appear on this browser for your account.</p>
+        <p className="dash-note">Choose which modules appear on this browser for your account.</p>
         <fieldset key={visible.join(",")} className="dash-checkboxes">
           <legend className="dash-sr-only">Dashboard widgets</legend>
-          {widgets.map(({ id, label }) => <label key={id}>
-            <input type="checkbox" name="widget" value={id} defaultChecked={visible.includes(id)} /> {label}
+          {widgets.map(({ id, label }) => <label key={id} className="dash-widget-option">
+            <input type="checkbox" name="widget" value={id} defaultChecked={visible.includes(id)} />
+            <span>{label}</span>
           </label>)}
         </fieldset>
-        <div className="dash-actions">
+        <div className="dash-actions dash-dialog-actions">
           <button className="dash-button" type="button" onClick={() => apply(defaultWidgets)}>Reset defaults</button>
           <button className="dash-button" type="button" onClick={() => {
             preferences.current.querySelector("form").reset();
@@ -96,8 +146,14 @@ export default function Home() {
         </div>
       </form>
     </dialog>
+
     <p className="dash-notice" role="status">{notice}</p>
-    {!visible.length && <p className="dash-empty dash-panel">Your dashboard is empty. Choose widgets to make it yours.</p>}
+    {!visible.length && (
+      <div className="dash-panel">
+        <p className="dash-empty">Your dashboard is empty. Choose widgets to make it yours.</p>
+      </div>
+    )}
+
     <div className="dash-grid">
       {sections && !current && <div className="dash-panel dash-wide"><DashboardLoading /></div>}
       {sections && current?.failed && <div className="dash-panel dash-wide">
@@ -106,11 +162,18 @@ export default function Home() {
       {widgets.filter(({ id }) => visible.includes(id)).map(({ id }) => {
         if (id === "recommendation") return <DashboardCard key={id} title="Shopping recommendations"
           icon={FiShoppingCart} route="/grocery" link="Optimize a shopping list">
-          {recommendation ? <>
-            {recommendation.total != null && <p>Last estimated total <strong>{money(recommendation.total, recommendation.currency)}</strong></p>}
-            <p>{recommendation.explanation}</p>
+          {recommendation ? <div className="dash-rec-card">
+            {recommendation.total != null && (
+              <div className="dash-rec-total">
+                <span>Last estimated total</span>
+                <strong className="tabular-nums">
+                  <AnimatedMoney value={recommendation.total} currency={recommendation.currency} />
+                </strong>
+              </div>
+            )}
+            <p className="dash-rec-copy">{recommendation.explanation}</p>
             <p className="dash-note">Compared on {displayDate(recommendation.asOf.slice(0, 10))}.</p>
-          </> : <p className="dash-empty">Compare a shopping list to see your latest recommendation here.</p>}
+          </div> : <p className="dash-empty">Compare a shopping list to see your latest recommendation here.</p>}
         </DashboardCard>;
         return current?.data && <DashboardDataCard key={id} type={id} data={current.data} />;
       })}
