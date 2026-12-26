@@ -1,0 +1,125 @@
+.arbitrage-tape {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--header-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  font-size: 0.75rem;
+}
+
+.arbitrage-tape-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 14px;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--rail-surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  flex: none;
+  z-index: 2;
+}
+
+.arbitrage-tape-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+
+.arbitrage-tape-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: tapeMarquee 38s linear infinite;
+}
+
+.arbitrage-tape:hover .arbitrage-tape-track,
+.arbitrage-tape:focus-within .arbitrage-tape-track {
+  animation-play-state: paused;
+}
+
+@keyframes tapeMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.arbitrage-tape-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color var(--transition-fast);
+}
+
+.arbitrage-tape-item:hover {
+  color: var(--ink);
+}
+
+.tape-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-surface);
+}
+
+.tape-label {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tape-value {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tape-positive {
+  color: var(--signal);
+}
+
+.tape-sep {
+  margin-left: 6px;
+  color: var(--border-color);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 920px) {
+  .arbitrage-tape {
+    position: relative;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arbitrage-tape-track {
+    animation: none;
+  }
+  .arbitrage-tape-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
