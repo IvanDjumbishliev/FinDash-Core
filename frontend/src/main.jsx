@@ -3,6 +3,7 @@ import { Toaster } from "react-hot-toast";
 import App from "./App";
 import ThemeProvider from "./components/ThemeProvider";
 import { applyTheme, getInitialTheme } from "./theme";
+import "./styles/base/fonts.css";
 import "./styles/base/variables.css";
 import "./styles/base/reset.css";
 import "./styles/base/app.css";

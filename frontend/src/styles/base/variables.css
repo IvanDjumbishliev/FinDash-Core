@@ -1,46 +1,62 @@
 :root {
   color-scheme: light;
 
-  /* Swiss Paper & Obsidian Minimalist Palette */
-  --page: #f6f6f3;
+  /* Institutional Alabaster & Precision Glass Palette */
+  --page: #f4f5f7;
+  --page-mesh:
+    radial-gradient(920px 420px at 12% -6%, rgba(16, 185, 129, 0.09), transparent 62%),
+    radial-gradient(780px 380px at 88% -8%, rgba(6, 182, 212, 0.08), transparent 60%),
+    radial-gradient(640px 420px at 50% 100%, rgba(15, 23, 42, 0.03), transparent 70%);
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --surface-subtle: #f0f0ec;
-  --field-surface: #fafaf8;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-subtle: #eef0f4;
+  --field-surface: #f8f9fb;
   --panel: #ffffff;
-  --rail-surface: #fbfbf9;
-  --header-surface: rgba(246, 246, 243, 0.86);
-  --footer-surface: transparent;
+  --rail-surface: rgba(251, 252, 253, 0.92);
+  --header-surface: rgba(244, 245, 247, 0.82);
+  --footer-surface: rgba(255, 255, 255, 0.45);
 
-  /* Ink & Hierarchy */
-  --ink: #0a0a0c;
-  --ink-soft: #27272a;
-  --muted: #6b6b73;
-  --muted-subtle: #9ca3af;
+  /* Ink & Executive Hierarchy */
+  --ink: #090d16;
+  --ink-soft: #1e293b;
+  --muted: #5b6475;
+  --muted-subtle: #8c95a6;
 
-  /* Signature Fintech Signal: Emerald Arbitrage + Obsidian Authority */
-  --signal: #059669;
+  /* Signature Fintech Signal: Emerald Arbitrage + Cyan Telemetry (WCAG AA >= 4.9:1 text contrast) */
+  --signal: #047857;
   --signal-bright: #10b981;
+  --signal-deep: #065f46;
   --signal-surface: rgba(16, 185, 129, 0.09);
-  --signal-border: rgba(5, 150, 105, 0.24);
-  --signal-glow: rgba(16, 185, 129, 0.22);
+  --signal-surface-strong: rgba(16, 185, 129, 0.16);
+  --signal-border: rgba(5, 150, 105, 0.25);
+  --signal-glow: rgba(16, 185, 129, 0.24);
 
-  /* Obsidian Action Tokens */
-  --cta-bg: #0a0a0c;
+  --cyan: #0284c7;
+  --cyan-bright: #06b6d4;
+  --cyan-surface: rgba(6, 182, 212, 0.09);
+  --cyan-border: rgba(6, 182, 212, 0.24);
+
+  /* Obsidian Executive Action Tokens */
+  --cta-bg: #090d16;
+  --cta-gradient: linear-gradient(180deg, #1a2234 0%, #090d16 100%);
   --cta-fg: #ffffff;
-  --cta-hover: #222226;
+  --cta-hover: #182032;
+  --cta-rim: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
-  /* Secondary Semantic Signals (Restrained) */
-  --rose: #dc2626;
-  --rose-surface: rgba(220, 38, 38, 0.07);
-  --rose-border: rgba(220, 38, 38, 0.2);
+  /* Secondary Semantic Signals (WCAG AA >= 4.8:1 text contrast) */
+  --rose: #b91c1c;
+  --rose-surface: rgba(220, 38, 38, 0.08);
+  --rose-border: rgba(220, 38, 38, 0.22);
   --amber: #b45309;
-  --amber-surface: rgba(217, 119, 6, 0.09);
+  --amber-surface: rgba(245, 158, 11, 0.1);
+  --amber-border: rgba(217, 119, 6, 0.24);
 
-  /* Hairline Architectural Borders */
-  --border-subtle: #e5e5e0;
-  --border-color: #d6d6d0;
-  --border-strong: #0a0a0c;
+  /* Architectural Borders & Specular Highlights */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-color: rgba(15, 23, 42, 0.14);
+  --border-strong: #090d16;
+  --card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   /* Compatibility Aliases */
   --violet: var(--signal);
@@ -48,11 +64,11 @@
   --teal: var(--signal);
   --teal-surface: var(--signal-surface);
   --teal-border: var(--signal-border);
-  --accent-surface: #f0f1ee;
-  --accent-surface-strong: #e5e7e2;
-  --primary-color: #0a0a0c;
-  --hover-primary-color: #242429;
-  --primary-gradient: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  --accent-surface: rgba(15, 23, 42, 0.045);
+  --accent-surface-strong: rgba(15, 23, 42, 0.085);
+  --primary-color: #090d16;
+  --hover-primary-color: #182032;
+  --primary-gradient: var(--cta-gradient);
   --secondary-color: var(--muted);
   --background-color: transparent;
   --text-color: var(--ink);
@@ -65,7 +81,8 @@
   --price-text: var(--signal);
   --white: #ffffff;
 
-  /* Typography: Crisp Geometric Sans + Precision Monospace Figures */
+  /* Typography: Institutional Display + Precision Sans + Tabular Mono */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace;
   --font-size-small: 0.8125rem;
@@ -81,73 +98,101 @@
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
 
-  /* Precision Radii (Crisp architectural corners, not bubbly) */
-  --border-radius-sm: 6px;
-  --border-radius-md: 10px;
-  --border-radius-lg: 14px;
-  --border-radius-xl: 18px;
+  /* Precision Architectural Radii */
+  --border-radius-sm: 7px;
+  --border-radius-md: 11px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 22px;
 
-  /* Motion Curves */
+  /* Choreography & Physics Curves */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 440ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Whisper-light Architectural Elevation */
-  --shadow-sm: 0 1px 2px rgba(10, 10, 12, 0.04);
-  --shadow-md: 0 6px 20px -6px rgba(10, 10, 12, 0.07), 0 1px 2px rgba(10, 10, 12, 0.04);
-  --shadow-lg: 0 20px 44px -12px rgba(10, 10, 12, 0.12), 0 2px 6px rgba(10, 10, 12, 0.05);
-  --shadow-primary: 0 4px 12px rgba(10, 10, 12, 0.16);
+  /* Layered Architectural Elevation */
+  --shadow-sm:
+    0 1px 2px rgba(9, 13, 22, 0.04),
+    0 4px 12px -4px rgba(9, 13, 22, 0.05);
+  --shadow-md:
+    0 10px 28px -8px rgba(9, 13, 22, 0.09),
+    0 2px 6px -1px rgba(9, 13, 22, 0.04);
+  --shadow-lg:
+    0 24px 54px -14px rgba(9, 13, 22, 0.16),
+    0 4px 12px -2px rgba(9, 13, 22, 0.06);
+  --shadow-primary:
+    0 6px 18px -4px rgba(9, 13, 22, 0.28),
+    0 1px 2px rgba(9, 13, 22, 0.18);
+  --shadow-signal:
+    0 8px 24px -6px rgba(16, 185, 129, 0.28);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Carbon Terminal Minimalist Palette */
-  --page: #08090a;
-  --surface: #101113;
-  --surface-elevated: #16181b;
-  --surface-subtle: #181a1e;
-  --field-surface: #0c0d0f;
-  --panel: #101113;
-  --rail-surface: #0b0c0e;
-  --header-surface: rgba(8, 9, 10, 0.86);
-  --footer-surface: transparent;
+  /* Obsidian Institutional Terminal Palette */
+  --page: #06080c;
+  --page-mesh:
+    radial-gradient(960px 440px at 14% -8%, rgba(16, 185, 129, 0.13), transparent 62%),
+    radial-gradient(820px 380px at 88% -10%, rgba(6, 182, 212, 0.1), transparent 60%),
+    radial-gradient(700px 460px at 50% 105%, rgba(16, 185, 129, 0.04), transparent 70%);
+  --surface: #0d1017;
+  --surface-elevated: #121722;
+  --surface-glass: rgba(13, 16, 23, 0.78);
+  --surface-subtle: #141923;
+  --field-surface: #090c12;
+  --panel: #0d1017;
+  --rail-surface: rgba(9, 11, 16, 0.92);
+  --header-surface: rgba(6, 8, 12, 0.8);
+  --footer-surface: rgba(9, 11, 16, 0.5);
 
-  --ink: #f4f4f6;
-  --ink-soft: #d4d4d8;
-  --muted: #8a8f98;
-  --muted-subtle: #575b63;
+  --ink: #f4f6fb;
+  --ink-soft: #d5dce8;
+  --muted: #8b95a7;
+  --muted-subtle: #596273;
 
   --signal: #10b981;
   --signal-bright: #34d399;
-  --signal-surface: rgba(16, 185, 129, 0.12);
-  --signal-border: rgba(52, 211, 153, 0.26);
-  --signal-glow: rgba(16, 185, 129, 0.25);
+  --signal-deep: #059669;
+  --signal-surface: rgba(16, 185, 129, 0.13);
+  --signal-surface-strong: rgba(16, 185, 129, 0.22);
+  --signal-border: rgba(52, 211, 153, 0.28);
+  --signal-glow: rgba(16, 185, 129, 0.3);
 
-  --cta-bg: #f4f4f6;
-  --cta-fg: #09090b;
+  --cyan: #22d3ee;
+  --cyan-bright: #67e8f9;
+  --cyan-surface: rgba(34, 211, 238, 0.12);
+  --cyan-border: rgba(34, 211, 238, 0.26);
+
+  --cta-bg: #f4f6fb;
+  --cta-gradient: linear-gradient(180deg, #ffffff 0%, #dfe5f0 100%);
+  --cta-fg: #07090e;
   --cta-hover: #ffffff;
+  --cta-rim: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
-  --rose: #f87171;
-  --rose-surface: rgba(248, 113, 113, 0.12);
-  --rose-border: rgba(248, 113, 113, 0.25);
+  --rose: #fb7185;
+  --rose-surface: rgba(251, 113, 133, 0.13);
+  --rose-border: rgba(251, 113, 133, 0.28);
   --amber: #fbbf24;
-  --amber-surface: rgba(251, 191, 36, 0.12);
+  --amber-surface: rgba(251, 191, 36, 0.13);
+  --amber-border: rgba(251, 191, 36, 0.28);
 
   --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-color: rgba(255, 255, 255, 0.13);
-  --border-strong: rgba(255, 255, 255, 0.35);
+  --border-color: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.42);
+  --card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.065);
 
   --violet: var(--signal-bright);
   --violet-glow: var(--signal-glow);
   --teal: var(--signal-bright);
   --teal-surface: var(--signal-surface);
   --teal-border: var(--signal-border);
-  --accent-surface: rgba(255, 255, 255, 0.055);
+  --accent-surface: rgba(255, 255, 255, 0.05);
   --accent-surface-strong: rgba(255, 255, 255, 0.1);
-  --primary-color: #f4f4f6;
+  --primary-color: #f4f6fb;
   --hover-primary-color: #ffffff;
-  --primary-gradient: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --primary-gradient: var(--cta-gradient);
   --secondary-color: var(--muted);
   --text-color: var(--ink);
   --link-color: var(--ink);
@@ -158,8 +203,17 @@
   --price-surface: var(--signal-surface);
   --price-text: var(--signal-bright);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.75);
-  --shadow-primary: 0 4px 16px rgba(255, 255, 255, 0.1);
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  --shadow-md:
+    0 14px 34px -10px rgba(0, 0, 0, 0.68),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg:
+    0 28px 68px -14px rgba(0, 0, 0, 0.82),
+    0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-primary:
+    0 6px 22px -4px rgba(255, 255, 255, 0.16);
+  --shadow-signal:
+    0 10px 30px -6px rgba(16, 185, 129, 0.34);
 }
