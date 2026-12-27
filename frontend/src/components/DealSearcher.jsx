@@ -27,15 +27,14 @@ export default function DealSearcher({ stores, results }) {
       )
     : [];
 
-  function submit(event) {
-    event.preventDefault();
-    if (!searchWords(input).length) {
+  function search(value) {
+    if (!searchWords(value).length) {
       setQuery("");
       setError("Enter a product name to search.");
       return;
     }
     setError("");
-    setQuery(input.trim());
+    setQuery(value.trim());
   }
 
   return (
@@ -48,7 +47,7 @@ export default function DealSearcher({ stores, results }) {
         </div>
       </header>
 
-      <form className="search-bar" role="search" onSubmit={submit}>
+      <form className="search-bar" role="search" onSubmit={(event) => { event.preventDefault(); search(input); }}>
         <div className="deal-search-input-wrap">
           <FiSearch aria-hidden="true" className="deal-search-icon" />
           <input
@@ -65,11 +64,18 @@ export default function DealSearcher({ stores, results }) {
         </div>
         <button type="submit" className="search-button">Search</button>
       </form>
+      <div className="deal-suggestions" role="group" aria-label="Quick searches">
+        {["мляко", "кафе", "хляб", "ориз"].map((term) => (
+          <button key={term} type="button" onClick={() => { setInput(term); search(term); }}>
+            {term}
+          </button>
+        ))}
+      </div>
 
       <div className="deals-content" role="region" aria-label="Deal search results" tabIndex={0}>
         {error && <p className="deal-empty-state" role="alert">{error}</p>}
         {!error && (
-          <p className="deal-search-status" role="status">
+          <p className={matches.length ? "deal-search-status deal-matches" : "deal-empty-state"} role="status">
             {!query
               ? "Search for a product across all three stores."
               : pending

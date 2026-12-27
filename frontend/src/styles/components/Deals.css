@@ -26,22 +26,45 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  height: 3.1rem;
-  padding: 0.35rem 0.55rem;
+  height: 4.5rem;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 4px;
+  padding: 4px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 7px;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-normal), translate var(--transition-fast);
 }
 
 .deal-store-picker .button:hover {
   background: var(--accent-surface);
+  translate: 0 -1px;
 }
 
 .deal-store-picker .button.active {
   background: var(--surface);
-  border-color: var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--signal-border);
+  box-shadow: var(--shadow-md), var(--card-rim);
+}
+
+.deal-store-picker .button.active::before {
+  content: "";
+  position: absolute;
+  inset: -1px 10% auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal-bright), var(--cyan-bright));
+}
+
+.deal-logo {
+  display: grid;
+  place-items: center;
+  background: white;
+  padding: 3px;
+  width: min(60px, 100%);
+  height: 36px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #0f172a18, 0 2px 4px #0f172a10;
 }
 
 .deal-store-picker img {
@@ -49,21 +72,24 @@
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 2.05rem;
+  max-height: 30px;
   object-fit: contain;
   border-radius: 4px;
 }
 
 .deal-store-count {
-  position: absolute;
-  top: 4px;
-  right: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-surface);
+  transition: scale var(--transition-spring), background-color var(--transition-fast);
   font-size: 0.63rem;
   color: var(--muted);
 }
 
 .deal-store-picker .button.active .deal-store-count {
-  color: var(--signal);
+  scale: 1.08;
+  background: var(--signal-surface-strong);
+  color: var(--price-text);
   font-weight: 700;
 }
 
@@ -73,7 +99,7 @@
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-gutter: stable;
-  padding: 2px 4px 6px 0;
+  padding: 5px 6px 12px;
 }
 
 .deal-items-grid {
@@ -89,12 +115,14 @@
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  box-shadow: var(--shadow-sm), var(--card-rim);
+  transition: border-color var(--transition-fast), translate var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 .deal-card:hover {
-  border-color: var(--border-color);
-  transform: translateY(-2px);
+  border-color: var(--signal-border);
+  box-shadow: var(--shadow-md), var(--card-rim), 0 0 0 2px var(--signal-surface);
+  translate: 0 -3px;
 }
 
 .deal-card-media {
@@ -103,6 +131,10 @@
   place-items: center;
   width: 100%;
   height: 8.2rem;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  box-shadow: inset 0 2px 12px #0f172a0d;
   background: #ffffff;
   border-bottom: 1px solid var(--border-subtle);
   padding: 0.55rem;
@@ -116,7 +148,7 @@
 }
 
 .deal-card:hover .deal-card-image {
-  transform: scale(1.03);
+  transform: scale(1.07);
 }
 
 .deal-card-placeholder {
@@ -165,23 +197,25 @@
 }
 
 .deal-value {
-  color: var(--signal);
+  color: var(--price-text);
   background: var(--signal-surface);
   border: 1px solid var(--signal-border);
   border-radius: 6px;
-  padding: 2px 7px;
-  font-size: 0.82rem;
+  padding: 4px 9px;
+  box-shadow: var(--card-rim);
+  font-size: 0.91rem;
   font-weight: 700;
 }
 
 .deal-savings {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: 10px;
+  left: 0;
   z-index: 2;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #0a0a0c;
+  padding: 4px 9px;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 3px 8px #0f172a26;
+  background: #092d28;
   color: #34d399;
   font-size: 0.69rem;
   font-weight: 700;

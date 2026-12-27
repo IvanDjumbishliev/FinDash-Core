@@ -166,7 +166,7 @@ export default function GroceryOptimizer() {
 
   const expanded = dropdown && term.length >= 2;
   return <main className="grocery-page fade-in">
-    <header className="grocery-hero">
+    <header className="grocery-hero page-hero">
       <div>
         <span className="eyebrow">04 / Retail Arbitrage Solver</span>
         <h1>Grocery basket optimizer</h1>
@@ -221,7 +221,7 @@ export default function GroceryOptimizer() {
         </form>
         {!items.length ? <div className="grocery-empty"><FiShoppingCart aria-hidden="true" />
           <h3>Start with an item you need</h3><p className="grocery-muted">Search the catalog or enter a product name, then choose how much you need.</p></div>
-          : <div className="grocery-edit-list">{items.map((item, index) => <fieldset className="grocery-edit-item" key={item.id} disabled={Boolean(busy)}>
+          : <div className="grocery-edit-list">{items.map((item, index) => <fieldset className="grocery-edit-item stagger-item" style={{ "--stagger": Math.min(index, 3) }} key={item.id} disabled={Boolean(busy)}>
             <legend>Item {index + 1}</legend>
             <div className="grocery-edit-main">
               <ProductImage key={item.image_url} src={item.image_url} />
@@ -250,7 +250,7 @@ export default function GroceryOptimizer() {
       </section>
 
       <aside className="grocery-sidebar">
-        <section className="grocery-panel" aria-labelledby="grocery-options-heading">
+        <section className="grocery-panel grocery-settings" aria-labelledby="grocery-options-heading">
           <h2 id="grocery-options-heading">Comparison settings</h2>
           <fieldset className="grocery-retailer-options" disabled={Boolean(busy)}><legend>Include retailers</legend>
             {retailerIds.map((store) => <label key={store}>
@@ -282,7 +282,7 @@ export default function GroceryOptimizer() {
             <label>Overhead per store<input inputMode="decimal" value={options.overhead_per_store} disabled={Boolean(busy)}
               onChange={(event) => changeOptions({ ...options, overhead_per_store: event.target.value.replace(",", ".") })} /></label>
           </div>
-          <button className="grocery-primary" type="button" disabled={Boolean(busy) || !items.length} onClick={optimize}>
+          <button className="grocery-primary" aria-busy={busy === "optimize"} type="button" disabled={Boolean(busy) || !items.length} onClick={optimize}>
             {busy === "optimize" ? "Comparing offers…" : "Optimize basket"} <FiArrowRight aria-hidden="true" />
           </button>
           <p className="grocery-muted">Based on advertised offers. Store inventory is unverified.</p>

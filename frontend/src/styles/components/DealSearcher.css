@@ -33,7 +33,8 @@
 
 .deals-container-user .search-input:focus {
   outline: none;
-  border-color: var(--ink);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-surface);
   background: var(--surface);
 }
 
@@ -42,15 +43,16 @@
   padding: 0 14px;
   border: 0;
   border-radius: 8px;
-  background: var(--cta-bg);
+  background: var(--cta-gradient);
+  box-shadow: var(--shadow-primary), var(--cta-rim);
   color: var(--cta-fg);
   font-size: 0.84rem;
   font-weight: 650;
-  transition: background-color var(--transition-fast);
+  transition: translate var(--transition-fast);
 }
 
 .deals-container-user .search-button:hover {
-  background: var(--cta-hover);
+  translate: 0 -1px;
 }
 
 .deal-search-status {
@@ -63,4 +65,36 @@
 .deal-store {
   color: var(--muted);
   font-size: 0.74rem;
+}
+
+.deal-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deal-suggestions button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--field-surface);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  transition: translate var(--transition-fast), background-color var(--transition-fast);
+}
+
+.deal-suggestions button:hover,
+.deal-suggestions button:focus-visible {
+  border-color: var(--cyan-border);
+  background: var(--cyan-surface);
+  translate: 0 -2px;
+}
+
+.deal-matches {
+  padding: 8px 10px;
+  background: var(--signal-surface);
+  border-left: 3px solid var(--signal);
+  border-radius: 4px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }

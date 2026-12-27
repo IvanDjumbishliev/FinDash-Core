@@ -11,7 +11,8 @@
   gap: 8px;
   height: 36px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: 999px;
+  box-shadow: var(--card-rim);
   border: 1px solid var(--signal-border);
   background: var(--signal-surface);
   color: var(--signal);
@@ -29,5 +30,15 @@
 @media (max-width: 880px) {
   .promotions-container {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promotions-page * {
+    transition: none !important;
+    translate: none !important;
+  }
+  .deal-card:hover .deal-card-image {
+    transform: none;
   }
 }

@@ -47,7 +47,7 @@ export default function Promotions() {
         </div>
         <div className="promotions-hero-actions">
           {totalLoaded > 0 && (
-            <span className="promotions-live-pill tabular-nums">
+            <span className="promotions-live-pill tabular-nums stagger-item">
               <span className="live-dot" aria-hidden="true" />
               {totalLoaded} offers indexed
             </span>

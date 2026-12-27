@@ -6,7 +6,8 @@ import "../styles/components/Deals.css";
 export const StoreItemGrid = ({ items }) => (
   <div className="deal-items-grid">
     {items.map((item, index) => (
-      <article className="deal-item deal-card" key={`${item.name}-${item.price}-${index}`}>
+      <article className="deal-item deal-card stagger-item" style={{ "--stagger": Math.min(index, 11) }}
+        key={`${item.name}-${item.price}-${index}`}>
         <div className="deal-card-media">
           {item.discount_percent > 0 && (
             <span className="deal-savings tabular-nums">−{item.discount_percent}%</span>
@@ -65,7 +66,7 @@ const Deals = ({ stores, results }) => {
               aria-pressed={activeStore.id === store.id}
               onClick={() => setActiveStore(store)}
             >
-              <img src={store.image} alt="" />
+              <span className="deal-logo"><img src={store.image} alt="" /></span>
               {typeof count === "number" && count > 0 && (
                 <small className="deal-store-count tabular-nums">{count}</small>
               )}

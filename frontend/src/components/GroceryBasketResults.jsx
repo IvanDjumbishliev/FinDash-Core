@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
+import { FaCrown } from "react-icons/fa";
 import { FiArrowUpRight, FiCheckSquare, FiShoppingBag } from "react-icons/fi";
 import { displayDate, money } from "../format";
 import { retailers, units } from "../groceryOptimizer";
@@ -25,6 +26,9 @@ ProductImage.propTypes = { src: PropTypes.string };
 function PriceCard({ title, basket, currency, highlight }) {
   const total = basket?.estimated_total;
   return <div className={`grocery-price-card${highlight ? " grocery-price-highlight" : ""}`}>
+    {highlight && basket?.complete && <span className="grocery-optimal">
+      <FaCrown aria-hidden="true" /> Optimal split
+    </span>}
     <h3>{title}</h3>
     <strong>{total == null ? "Incomplete" : money(total, currency)}</strong>
     {basket?.retailers_used.length > 0 && <div className="grocery-plan-stores">
@@ -41,10 +45,11 @@ PriceCard.propTypes = {
 };
 
 function ArbitrageSpreadMeter({ savings, recommended, currency }) {
+  if (recommended?.estimated_total == null) return null;
   const refTotal = Number(savings?.reference_total);
   const optTotal = Number(recommended?.estimated_total);
   if (!Number.isFinite(refTotal) || !Number.isFinite(optTotal) || refTotal <= 0 || optTotal > refTotal) return null;
-  const optRatio = Math.max(12, Math.round((optTotal / refTotal) * 100));
+  const optRatio = (optTotal / refTotal) * 100;
   const savedPct = Math.max(0, ((refTotal - optTotal) / refTotal) * 100).toFixed(1);
 
   return (
@@ -77,7 +82,21 @@ ArbitrageSpreadMeter.propTypes = {
 function Checklist({ basket, result }) {
   const [checked, setChecked] = useState({});
   if (!basket?.lines.length) return <p className="grocery-muted">There are no matched packages to add to the checklist.</p>;
+  let total = 0;
+  let completed = 0;
+  for (const line of basket.lines) {
+    for (const pack of line.packages) {
+      total += pack.count;
+      if (checked[`${line.item_index}:${pack.offer_id}`]) completed += pack.count;
+    }
+  }
   return <div className="grocery-checklist">
+    <div className="grocery-progress">
+      <span className="tabular-nums" aria-live="polite">{completed} / {total} packages checked</span>
+      <div className="grocery-spread-track" aria-hidden="true">
+        <i className="spread-opt" style={{ width: `${total ? completed / total * 100 : 0}%` }} />
+      </div>
+    </div>
     {basket.retailers_used.map((id) => <section key={id}>
       <h3><RetailerMark id={id} /></h3>
       {basket.lines.flatMap((line) => line.packages.filter((pack) => pack.retailer === id).map((pack) => {
@@ -139,16 +158,23 @@ export default function GroceryBasketResults({ result }) {
         <table>
           <thead><tr><th scope="col">Shopping item</th>{singles.map((plan) =>
             <th scope="col" key={plan.allowed_retailers[0]}><RetailerMark id={plan.allowed_retailers[0]} /></th>)}</tr></thead>
-          <tbody>{result.items.map((item) => <tr key={item.index}>
-            <th scope="row">{item.name}<small>{item.quantity} {units[item.unit]}</small></th>
-            {singles.map((plan) => {
-              const row = plan.lines.find((line) => line.item_index === item.index);
-              return <td key={plan.allowed_retailers[0]}>{row ? <>
-                <strong>{money(row.estimated_cost, currency)}</strong>
-                <small>{row.packages.map((pack) => `${pack.count} × ${pack.quantity_per_package} ${units[row.unit]}`).join(" + ")}</small>
-              </> : "Unmatched"}</td>;
-            })}
-          </tr>)}</tbody>
+          <tbody>{result.items.map((item) => {
+            const rows = singles.map((plan) => plan.lines.find((line) => line.item_index === item.index));
+            const costs = rows.map((row) => Number(row?.estimated_cost ?? NaN)).filter(Number.isFinite);
+            const minimum = costs.length > 1 ? Math.min(...costs) : null;
+            return <tr key={item.index}>
+              <th scope="row">{item.name}<small>{item.quantity} {units[item.unit]}</small></th>
+              {rows.map((row, index) => {
+                const best = row?.estimated_cost != null && Number(row.estimated_cost) === minimum;
+                return <td key={singles[index].allowed_retailers[0]}>{row ? <>
+                  <strong className={best ? "grocery-best-price" : undefined} title={best ? "Lowest matched cost" : undefined}>
+                    {money(row.estimated_cost, currency)}
+                  </strong>
+                  <small>{row.packages.map((pack) => `${pack.count} × ${pack.quantity_per_package} ${units[row.unit]}`).join(" + ")}</small>
+                </> : "Unmatched"}</td>;
+              })}
+            </tr>;
+          })}</tbody>
         </table>
       </div>
       {result.items.some((item) => item.excluded_offers.offers.length > 0) && <details className="grocery-diagnostics">
