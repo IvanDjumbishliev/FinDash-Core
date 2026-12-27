@@ -1,11 +1,90 @@
 .transaction-ledger-header {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .transaction-count-pill {
   margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--field-surface);
   font-size: 0.72rem;
+  font-weight: 600;
   color: var(--muted);
+}
+
+.transaction-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.transaction-filter-search {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+}
+
+.transaction-filter-search svg {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  pointer-events: none;
+}
+
+.transaction-filter-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 33px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--field-surface);
+  color: var(--ink);
+  font-size: 0.83rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.transaction-filter-search input:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-surface);
+  background: var(--surface);
+}
+
+.transaction-direction-pills {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--field-surface);
+  gap: 3px;
+}
+
+.transaction-filter-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.transaction-filter-pill:hover {
+  color: var(--ink);
+}
+
+.transaction-filter-pill[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
 .transaction-list {
@@ -21,9 +100,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding: 11px 6px;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-radius: 11px;
   border-bottom: 1px solid var(--border-subtle);
-  transition: background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .transaction-item:hover {
@@ -33,7 +114,7 @@
 .transaction-lead {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   min-width: 0;
   flex: 1 1 210px;
 }
@@ -41,13 +122,18 @@
 .transaction-direction {
   display: grid;
   place-items: center;
-  flex: 0 0 28px;
-  height: 28px;
-  border-radius: 6px;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 9px;
   border: 1px solid var(--border-subtle);
   background: var(--field-surface);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  transition: transform var(--transition-fast);
+}
+
+.transaction-item:hover .transaction-direction {
+  transform: scale(1.05);
 }
 
 .transaction-direction[data-positive="true"] {
@@ -63,8 +149,8 @@
 .transaction-title {
   display: block;
   color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.89rem;
+  font-weight: 620;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -74,16 +160,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  margin-top: 2px;
+  margin-top: 3px;
   color: var(--muted);
   font-size: 0.75rem;
 }
 
 .transaction-merchant-chip {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 0 5px;
-  border-radius: 4px;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
   background: var(--accent-surface);
 }
 
@@ -92,33 +179,39 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 9px;
 }
 
 .transaction-category-picker select {
-  height: 30px;
-  max-width: 165px;
-  padding: 0 8px;
-  border-radius: 6px;
+  height: 32px;
+  max-width: 172px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--surface);
   color: var(--ink-soft);
   font-size: 0.78rem;
-  font-weight: 550;
+  font-weight: 580;
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .transaction-category-picker select:hover {
   border-color: var(--border-color);
 }
 
+.transaction-category-picker select:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-surface);
+}
+
 .transaction-amount {
-  min-width: 96px;
+  min-width: 100px;
   text-align: right;
   color: var(--ink);
-  font-size: 0.86rem;
-  font-weight: 650;
+  font-size: 0.88rem;
+  font-weight: 680;
   white-space: nowrap;
 }
 
@@ -129,15 +222,15 @@
 .delete-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 9px;
-  border-radius: 6px;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 620;
   transition: all var(--transition-fast);
 }
 

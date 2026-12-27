@@ -19,6 +19,8 @@ export default function Transactions() {
   const [result, setResult] = useState(null);
   const [notice, setNotice] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [filterQuery, setFilterQuery] = useState("");
+  const [direction, setDirection] = useState("all");
   const deletePending = useRef(false);
   const version = `${offset}:${revision}`;
   const current = result?.version === version ? result : null;
@@ -109,6 +111,10 @@ export default function Transactions() {
                   handleDelete={handleDelete}
                   deleting={deleting}
                   totalCount={current.data.count}
+                  filterQuery={filterQuery}
+                  onFilterQueryChange={setFilterQuery}
+                  direction={direction}
+                  onDirectionChange={setDirection}
                 />
                 <nav className="transaction-pagination dash-actions" aria-label="Transaction pages">
                   <button type="button" className="dash-button" disabled={!offset}

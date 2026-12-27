@@ -7,29 +7,29 @@ import { useTheme } from "../theme";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const EXECUTIVE_PALETTE_LIGHT = [
-  "#0a0a0c", // Obsidian
   "#059669", // Signal Emerald
-  "#3f3f46", // Graphite
+  "#090d16", // Obsidian
+  "#0284c7", // Telemetry Cyan
   "#10b981", // Mint
-  "#71717a", // Zinc
-  "#0f766e", // Deep Teal
-  "#a1a1aa", // Stone
+  "#334155", // Slate
+  "#0d9488", // Deep Teal
+  "#d97706", // Warm Amber
+  "#64748b", // Steel
   "#34d399", // Bright Mint
-  "#52525b", // Iron
-  "#d4d4d8", // Silver
+  "#94a3b8", // Silver
 ];
 
 const EXECUTIVE_PALETTE_DARK = [
   "#10b981", // Signal Emerald
-  "#f4f4f6", // Ivory
+  "#22d3ee", // Telemetry Cyan
+  "#f4f6fb", // Ivory
   "#34d399", // Mint
-  "#a1a1aa", // Silver
+  "#fbbf24", // Amber
+  "#38bdf8", // Sky
+  "#94a3b8", // Silver
   "#059669", // Forest
-  "#71717a", // Zinc
   "#6ee7b7", // Pale Mint
-  "#52525b", // Graphite
-  "#d4d4d8", // Chalk
-  "#3f3f46", // Carbon
+  "#475569", // Carbon Slate
 ];
 
 const PieChart = ({ transactions, currency }) => {
@@ -54,9 +54,10 @@ const PieChart = ({ transactions, currency }) => {
     categories.map((cat, idx) => [cat, activePalette[idx % activePalette.length]])
   );
   const segmentColors = transactions.map((t) => colorMap[t.category]);
+  const totalSpend = transactions.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
 
   const styles = getComputedStyle(document.documentElement);
-  const labelColor = styles.getPropertyValue("--ink").trim() || "#0a0a0c";
+  const labelColor = styles.getPropertyValue("--ink").trim() || "#090d16";
   const surfaceColor = styles.getPropertyValue("--surface").trim() || "#ffffff";
   const fontFamily = styles.getPropertyValue("--font-family").trim() || "system-ui, sans-serif";
 
@@ -67,8 +68,8 @@ const PieChart = ({ transactions, currency }) => {
         data: transactions.map((t) => t.amount),
         backgroundColor: segmentColors,
         borderColor: surfaceColor,
-        borderWidth: 2,
-        hoverOffset: 6,
+        borderWidth: 2.5,
+        hoverOffset: 8,
       },
     ],
   };
@@ -76,7 +77,7 @@ const PieChart = ({ transactions, currency }) => {
   const options = {
     responsive: true,
     maintainAspectRatio: false,
-    cutout: "68%",
+    cutout: "70%",
     plugins: {
       legend: {
         position: "right",
@@ -121,8 +122,8 @@ const PieChart = ({ transactions, currency }) => {
         bodyColor: labelColor,
         borderColor: "rgba(128, 128, 128, 0.25)",
         borderWidth: 1,
-        padding: 10,
-        cornerRadius: 8,
+        padding: 11,
+        cornerRadius: 10,
         callbacks: {
           label(context) {
             return ` ${context.label}: ${money(context.raw, currency)}`;
@@ -132,7 +133,14 @@ const PieChart = ({ transactions, currency }) => {
     },
   };
 
-  return <Chart chartData={chartData} options={options} subtitle={currency ? `${currency} allocation` : undefined} />;
+  return (
+    <Chart
+      chartData={chartData}
+      options={options}
+      subtitle={currency ? `${currency} allocation · ${categories.length} categories` : undefined}
+      totalLabel={currency ? `${money(totalSpend, currency)} total` : undefined}
+    />
+  );
 };
 
 export default PieChart;

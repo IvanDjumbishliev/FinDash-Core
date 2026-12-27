@@ -1,13 +1,13 @@
 .transaction-form form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
 }
 
 .tx-form-row {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(88px, 0.85fr);
-  gap: 8px;
+  gap: 9px;
 }
 
 .tx-field {
@@ -17,7 +17,7 @@
 
 .transaction-form label {
   font-size: 0.79rem;
-  font-weight: 600;
+  font-weight: 620;
   color: var(--ink-soft);
 }
 
@@ -25,45 +25,57 @@
 .transaction-form select,
 .transaction-form textarea {
   width: 100%;
-  min-height: 38px;
-  padding: 7px 11px;
+  min-height: 40px;
+  padding: 8px 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--field-surface);
   color: var(--ink);
   font-size: 0.88rem;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .transaction-form input:focus,
 .transaction-form select:focus,
 .transaction-form textarea:focus {
   outline: none;
-  border-color: var(--ink);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-surface);
   background: var(--surface);
 }
 
 .transaction-form textarea {
-  min-height: 68px;
+  min-height: 70px;
   resize: vertical;
 }
 
 .invisi-btn {
-  height: 38px;
-  background: var(--cta-bg);
+  height: 40px;
+  background: var(--cta-gradient);
   color: var(--cta-fg);
-  padding: 0 14px;
+  padding: 0 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.86rem;
-  font-weight: 650;
-  margin-top: 2px;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  font-weight: 660;
+  margin-top: 3px;
+  box-shadow: var(--shadow-primary), var(--cta-rim);
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .invisi-btn:hover:not(:disabled) {
-  background: var(--cta-hover);
-  transform: translateY(-1px);
+  filter: brightness(1.07);
+  transform: translateY(-1.5px);
+}
+
+.invisi-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.988);
 }
 
 .invisi-btn:disabled {

@@ -1,7 +1,7 @@
 .transactions-container {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
 
@@ -15,16 +15,16 @@
 .transactions-main {
   min-width: 0;
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 .transactions-content {
-  padding: 22px 24px;
+  padding: 24px 26px;
 }
 
 .transaction-pagination {
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
   justify-content: space-between;
   color: var(--muted);
@@ -44,10 +44,10 @@
 .category-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
   list-style: none;
   padding: 0;
-  margin: 0 0 14px;
+  margin: 0 0 15px;
 }
 
 .category-chips:empty {
@@ -58,14 +58,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  min-height: 30px;
-  border-radius: 6px;
+  padding: 5px 11px;
+  min-height: 31px;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
   background: var(--field-surface);
   color: var(--ink);
   font-size: 0.79rem;
-  font-weight: 550;
+  font-weight: 580;
   transition: all var(--transition-fast);
 }
 
@@ -77,12 +77,14 @@
 .category-chip:hover:not(:disabled) {
   border-color: var(--border-color);
   background: var(--accent-surface);
+  transform: translateY(-1px);
 }
 
 .category-chip[data-selected="true"] {
   border-color: var(--signal);
   background: var(--signal-surface);
   color: var(--signal);
+  box-shadow: 0 0 0 2px var(--signal-surface);
 }
 
 .category-chip[data-selected="true"] svg {
@@ -91,46 +93,47 @@
 
 .category-form {
   display: grid;
-  gap: 10px;
+  gap: 11px;
 }
 
 .category-form label {
   display: grid;
   gap: 5px;
   font-size: 0.79rem;
-  font-weight: 600;
+  font-weight: 620;
   color: var(--ink-soft);
 }
 
 .category-form input {
   width: 100%;
-  height: 38px;
-  padding: 0 11px;
+  height: 39px;
+  padding: 0 12px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 9px;
   background: var(--field-surface);
   color: var(--ink);
   font: inherit;
   font-size: 0.86rem;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .category-form input:focus {
   outline: none;
-  border-color: var(--ink);
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-surface);
   background: var(--surface);
 }
 
 .category-form-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .category-feedback {
   margin-top: 10px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 620;
   color: var(--signal);
 }
 
@@ -140,7 +143,7 @@
 
 .expense-breakdown {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 }
 
 @media (max-width: 1040px) {
