@@ -2,11 +2,13 @@
   margin-top: auto;
   border-top: 1px solid var(--border-subtle);
   background: var(--footer-surface);
-  padding: 14px 36px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px 38px;
 }
 
 .footer-bar {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -28,16 +30,17 @@
 .footer-inline-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 18px;
 }
 
 .footer-inline-nav a {
   color: var(--muted);
+  font-weight: 550;
   transition: color var(--transition-fast);
 }
 
 .footer-inline-nav a:hover {
-  color: var(--ink);
+  color: var(--signal);
 }
 
 @media (max-width: 920px) {

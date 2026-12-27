@@ -4,11 +4,11 @@
   z-index: 30;
   display: flex;
   align-items: center;
-  height: 36px;
+  height: 38px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--header-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   overflow: hidden;
   font-size: 0.75rem;
 }
@@ -18,13 +18,15 @@
   align-items: center;
   gap: 8px;
   height: 100%;
-  padding: 0 14px;
+  padding: 0 16px;
   border-right: 1px solid var(--border-subtle);
-  background: var(--rail-surface);
+  background:
+    linear-gradient(90deg, var(--signal-surface) 0%, transparent 100%),
+    var(--rail-surface);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   color: var(--ink);
   flex: none;
   z-index: 2;
@@ -34,15 +36,15 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
 }
 
 .arbitrage-tape-track {
   display: flex;
   align-items: center;
   width: max-content;
-  animation: tapeMarquee 38s linear infinite;
+  animation: tapeMarquee 36s linear infinite;
 }
 
 .arbitrage-tape:hover .arbitrage-tape-track,
@@ -63,29 +65,38 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 0 10px;
+  margin: 0 3px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
   white-space: nowrap;
   color: var(--muted);
-  transition: color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .arbitrage-tape-item:hover {
   color: var(--ink);
+  background: var(--surface);
+  border-color: var(--border-subtle);
 }
 
 .tape-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--ink);
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
   background: var(--accent-surface);
 }
 
 .tape-label {
-  max-width: 210px;
+  max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
 }

@@ -1,18 +1,19 @@
-import { FiActivity, FiCreditCard, FiLogOut, FiPercent, FiShoppingCart } from "react-icons/fi";
+import { FiActivity, FiCreditCard, FiLogOut, FiPercent, FiShield, FiShoppingCart } from "react-icons/fi";
 import { Link, NavLink } from "react-router-dom";
 import { currentAccount } from "../api";
 import ThemeToggle from "./ThemeToggle";
 import "../styles/components/Navigation.css";
 
 const links = [
-  ["/", "Overview", FiActivity, "01"],
-  ["/transactions", "Transactions", FiCreditCard, "02"],
-  ["/promotions", "Deals", FiPercent, "03"],
-  ["/grocery", "Grocery basket", FiShoppingCart, "04"],
+  ["/", "Overview", FiActivity, "⌥1"],
+  ["/transactions", "Transactions", FiCreditCard, "⌥2"],
+  ["/promotions", "Deals", FiPercent, "⌥3"],
+  ["/grocery", "Grocery basket", FiShoppingCart, "⌥4"],
 ];
 
 function Navigation() {
-  const isLoggedIn = currentAccount() !== null;
+  const account = currentAccount();
+  const isLoggedIn = account !== null;
 
   return (
     <nav className="nav-container" aria-label="Main navigation">
@@ -37,14 +38,19 @@ function Navigation() {
 
       {isLoggedIn && (
         <div className="nav-sections">
-          <span className="nav-group-label" aria-hidden="true">Workspace</span>
+          <div className="nav-group-row" aria-hidden="true">
+            <span className="nav-group-label">Command Workspace</span>
+            <span className="nav-group-pill">LIVE</span>
+          </div>
           <ul className="nav-primary-links">
-            {links.map(([path, label, Icon, code]) => (
+            {links.map(([path, label, Icon, shortcut]) => (
               <li key={path}>
                 <NavLink to={path} end={path === "/"}>
-                  <Icon aria-hidden="true" className="nav-link-icon" />
+                  <span className="nav-icon-box" aria-hidden="true">
+                    <Icon className="nav-link-icon" />
+                  </span>
                   <span className="nav-link-text">{label}</span>
-                  <i className="nav-link-code" aria-hidden="true">{code}</i>
+                  <kbd className="nav-link-code" aria-hidden="true">{shortcut}</kbd>
                 </NavLink>
               </li>
             ))}
@@ -56,19 +62,34 @@ function Navigation() {
         <div className="nav-telemetry" aria-hidden="true">
           <div className="nav-telemetry-head">
             <span className="live-dot" />
-            <span>PRICE ARBITRAGE</span>
+            <span>ARBITRAGE ENGINE</span>
+            <span className="nav-telemetry-rate">3 FEEDS</span>
           </div>
-          <svg className="nav-wave" viewBox="0 0 180 32" fill="none">
+          <svg className="nav-wave" viewBox="0 0 180 38" fill="none">
+            <defs>
+              <linearGradient id="navWaveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--signal-bright)" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="var(--signal-bright)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 26 C 28 26, 34 10, 60 16 C 86 22, 98 29, 124 14 C 146 3, 160 18, 180 10 L 180 38 L 0 38 Z"
+              fill="url(#navWaveFill)"
+            />
             <path
               className="nav-wave-bg"
-              d="M0 22 C 28 22, 34 8, 60 14 C 86 20, 98 26, 124 12 C 146 2, 160 16, 180 9"
+              d="M0 26 C 28 26, 34 10, 60 16 C 86 22, 98 29, 124 14 C 146 3, 160 18, 180 10"
             />
             <path
               className="nav-wave-signal"
-              d="M0 22 C 28 22, 34 8, 60 14 C 86 20, 98 26, 124 12 C 146 2, 160 16, 180 9"
+              d="M0 26 C 28 26, 34 10, 60 16 C 86 22, 98 29, 124 14 C 146 3, 160 18, 180 10"
             />
           </svg>
-          <p>Cash flow synced with Kaufland, Lidl &amp; Фантастико catalogs.</p>
+          <p>Whole-pack solver synced across Kaufland, Lidl &amp; Фантастико.</p>
+          <div className="nav-session-badge">
+            <FiShield />
+            <span>Rotating JWT Session</span>
+          </div>
         </div>
       )}
 
