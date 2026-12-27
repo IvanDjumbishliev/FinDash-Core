@@ -4,19 +4,13 @@ import { Link } from "react-router-dom";
 function NotFound() {
   return (
     <div className="main-container fade-in text-center">
-      <div className="card" style={{ maxWidth: "420px", padding: "36px 32px" }}>
-        <span className="eyebrow" style={{ marginBottom: "10px" }}>HTTP 404</span>
-        <h1 className="mb-2" style={{ fontSize: "1.85rem", fontWeight: 750, letterSpacing: "-0.04em" }}>
-          404 Not Found
-        </h1>
-        <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginBottom: "24px" }}>
+      <div className="card not-found-card">
+        <span className="eyebrow">HTTP 404</span>
+        <h1 className="not-found-title">404 Not Found</h1>
+        <p className="not-found-copy">
           The requested route does not exist in FinDash Core.
         </p>
-        <Link
-          to="/"
-          className="btn"
-          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", width: "100%" }}
-        >
+        <Link to="/" className="btn not-found-cta">
           <FiArrowLeft aria-hidden="true" /> Return to workspace
         </Link>
       </div>
