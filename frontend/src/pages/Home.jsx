@@ -60,7 +60,10 @@ export default function Home() {
   return <main className="dashboard-shell dash-home">
     <header className="page-hero dash-hero">
       <div className="dash-hero-copy">
-        <span className="eyebrow">01 / Capital &amp; Retail Arbitrage</span>
+        <span className="eyebrow">
+          <span className="live-dot" aria-hidden="true" />
+          01 / Capital &amp; Retail Arbitrage
+        </span>
         <h1>{current?.data?.username ? `Welcome back, ${current.data.username}` : "Your financial dashboard"}</h1>
         <p>Audit recorded cash flow and convert everyday household spending into optimized retail baskets.</p>
       </div>
@@ -76,9 +79,12 @@ export default function Home() {
     </header>
 
     {/* Kinetic Product Thesis Pipeline: Ledger -> Market Radar -> Basket Solver */}
-    <section className="conduit-strip" aria-label="FinDash cash flow to retail arbitrage pipeline">
+    <section className="conduit-strip stagger-item" style={{ "--stagger": 1 }} aria-label="FinDash cash flow to retail arbitrage pipeline">
       <Link to="/transactions" className="conduit-step">
-        <span className="conduit-index">01 · LEDGER</span>
+        <div className="conduit-step-top">
+          <span className="conduit-index">01 · LEDGER</span>
+          <FiArrowUpRight className="conduit-arrow" aria-hidden="true" />
+        </div>
         <strong className="tabular-nums">
           {primaryFlow ? `${money(primaryFlow.expenses, primaryFlow.currency)} outflow` : "Record or import"}
         </strong>
@@ -86,14 +92,17 @@ export default function Home() {
       </Link>
 
       <div className="conduit-bridge" aria-hidden="true">
-        <svg viewBox="0 0 80 16" fill="none">
-          <path d="M0 8 H80" className="bridge-track" />
-          <path d="M0 8 H80" className="bridge-pulse" />
+        <svg viewBox="0 0 80 20" fill="none">
+          <path d="M0 10 H80" className="bridge-track" />
+          <path d="M0 10 H80" className="bridge-pulse" />
         </svg>
       </div>
 
       <Link to="/promotions" className="conduit-step">
-        <span className="conduit-index">02 · LIVE RADAR</span>
+        <div className="conduit-step-top">
+          <span className="conduit-index">02 · LIVE RADAR</span>
+          <FiArrowUpRight className="conduit-arrow" aria-hidden="true" />
+        </div>
         <strong className="tabular-nums">
           {dealsCount > 0 ? `${dealsCount} highlighted promos` : "3 chains indexed"}
         </strong>
@@ -101,22 +110,25 @@ export default function Home() {
       </Link>
 
       <div className="conduit-bridge" aria-hidden="true">
-        <svg viewBox="0 0 80 16" fill="none">
-          <path d="M0 8 H80" className="bridge-track" />
-          <path d="M0 8 H80" className="bridge-pulse bridge-pulse-delayed" />
+        <svg viewBox="0 0 80 20" fill="none">
+          <path d="M0 10 H80" className="bridge-track" />
+          <path d="M0 10 H80" className="bridge-pulse bridge-pulse-delayed" />
         </svg>
       </div>
 
       <Link to="/grocery" className="conduit-step conduit-step-accent">
-        <span className="conduit-index">
-          <span className="live-dot" aria-hidden="true" /> 03 · ARBITRAGE SOLVER
-        </span>
+        <div className="conduit-step-top">
+          <span className="conduit-index">
+            <span className="live-dot" aria-hidden="true" /> 03 · ARBITRAGE SOLVER
+          </span>
+          <FiArrowUpRight className="conduit-arrow" aria-hidden="true" />
+        </div>
         <strong className="tabular-nums">
           {recommendation?.total != null
             ? `${money(recommendation.total, recommendation.currency)} optimal split`
             : "Run basket solver"}
         </strong>
-        <small>Whole-pack multi-store optimization <FiArrowUpRight aria-hidden="true" /></small>
+        <small>Whole-pack multi-store optimization</small>
       </Link>
     </section>
 
@@ -159,9 +171,10 @@ export default function Home() {
       {sections && current?.failed && <div className="dash-panel dash-wide">
         <DashboardError onRetry={() => setAttempt((value) => value + 1)}>Could not load the dashboard summaries.</DashboardError>
       </div>}
-      {widgets.filter(({ id }) => visible.includes(id)).map(({ id }) => {
+      {widgets.filter(({ id }) => visible.includes(id)).map(({ id }, index) => {
+        const stagger = index + 2;
         if (id === "recommendation") return <DashboardCard key={id} title="Shopping recommendations"
-          icon={FiShoppingCart} route="/grocery" link="Optimize a shopping list">
+          icon={FiShoppingCart} route="/grocery" link="Optimize a shopping list" stagger={stagger}>
           {recommendation ? <div className="dash-rec-card">
             {recommendation.total != null && (
               <div className="dash-rec-total">
@@ -175,7 +188,7 @@ export default function Home() {
             <p className="dash-note">Compared on {displayDate(recommendation.asOf.slice(0, 10))}.</p>
           </div> : <p className="dash-empty">Compare a shopping list to see your latest recommendation here.</p>}
         </DashboardCard>;
-        return current?.data && <DashboardDataCard key={id} type={id} data={current.data} />;
+        return current?.data && <DashboardDataCard key={id} type={id} data={current.data} stagger={stagger} />;
       })}
     </div>
   </main>;
