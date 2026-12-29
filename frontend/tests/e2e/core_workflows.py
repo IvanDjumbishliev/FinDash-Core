@@ -39,6 +39,25 @@ def seed_offers():
     cache.set(DEAL_CACHE_KEYS["fantastico"], [])
 
 
+def save_loyalty_card(browser, site):
+    browser.execute("""
+        document.querySelector('.loyalty-wallet-add summary').click();
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        context.fillRect(10, 10, 50, 30);
+        const png = atob(canvas.toDataURL('image/png').split(',')[1]);
+        const bytes = Uint8Array.from(png, char => char.charCodeAt(0));
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([bytes], 'synthetic-card.png', {type: 'image/png'}));
+        document.querySelector('input[name=photo]').files = transfer.files;
+    """)
+    assert browser.click("Save card")
+    wait_for(lambda: "BILLA Card saved" in browser.execute("return document.body.innerText;"))
+    browser.navigate(site + "/promotions")
+    wait_for(lambda: browser.click("Show BILLA Card"))
+    wait_for(lambda: browser.execute("return document.querySelector('.loyalty-wallet-card img')?.naturalWidth > 0;"))
+
+
 def run(base, site, driver, firefox, temporary):
     username = f"core-browser-{uuid4().hex[:8]}"
     password = browser_test_password()
@@ -92,6 +111,7 @@ def run(base, site, driver, firefox, temporary):
         browser.change('input[type="search"]', "Rice 1 kg")
         assert browser.click("Search")
         wait_for(lambda: "2 matching offers" in browser.execute("return document.body.innerText;"))
+        save_loyalty_card(browser, site)
 
         browser.navigate(site + "/grocery")
         wait_for(lambda: browser.execute('return !!document.querySelector("#grocery-search-input");'))
@@ -105,8 +125,9 @@ def run(base, site, driver, firefox, temporary):
         browser.change('form input[maxlength="80"]', "Weekly rice")
         assert browser.click("Save list")
         wait_for(lambda: "Weekly rice" in browser.execute("return document.querySelector('.grocery-saved-list')?.innerText || '';"))
+        other_name = f"other-{uuid4().hex[:8]}"
         other = requests.post(base + "/api/user/register/", json={
-            "username": f"other-{uuid4().hex[:8]}", "password": password,
+            "username": other_name, "password": password,
         }, timeout=5).json()
         other_headers = {"Authorization": f"Bearer {other['access']}"}
         assert requests.get(base + "/api/grocery/lists/", headers=other_headers, timeout=5).json() == []
@@ -115,6 +136,25 @@ def run(base, site, driver, firefox, temporary):
         browser.navigate(site + "/")
         wait_for(lambda: "Last estimated total" in browser.execute("return document.body.innerText;"))
 
+        for account_name in (other_name, username):
+            browser.navigate(site + "/logout")
+            wait_for(lambda: browser.execute("return !!document.querySelector('input[name=username]');"))
+            browser.change('input[name="username"]', account_name)
+            browser.change('input[name="password"]', password)
+            assert browser.click("Login")
+            wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent.startsWith('Welcome back');"))
+            browser.navigate(site + "/promotions")
+            wait_for(lambda: browser.execute("return !!document.querySelector('#loyalty-wallet-title');"))
+            if account_name == other_name:
+                assert not browser.click("Show BILLA Card")
+            else:
+                assert browser.click("Show BILLA Card")
+                assert browser.click("Remove BILLA Card")
+                wait_for(lambda: "Card removed." in browser.execute("return document.body.innerText;"))
+                browser.navigate(site + "/promotions")
+                wait_for(lambda: browser.execute("return !!document.querySelector('#loyalty-wallet-title');"))
+                assert not browser.click("Show BILLA Card")
+
         for path in (
             "chat", "stocks", "portfolios", "goals", "budgets", "forecast", "subscriptions", "news",
             "reports", "receipts", "warranties", "loyalty-wallet", "pantry", "grocery/household/1",
@@ -122,7 +162,7 @@ def run(base, site, driver, firefox, temporary):
         ):
             browser.navigate(site + "/" + path)
             wait_for(lambda: browser.execute("return document.querySelector('h1')?.textContent === '404 Not Found';"))
-        print("Passed login, category creation and reassignment, promotion search and retailer filters, basket optimization, dashboard, and removed route checks.")
+        print("Passed login, categories, promotions, loyalty card persistence and account isolation, basket optimization, dashboard, and removed route checks.")
     finally:
         browser.close()
 

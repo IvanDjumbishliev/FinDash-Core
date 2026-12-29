@@ -16,6 +16,8 @@ Transactions and merchant rules keep built-in categories and can reference a use
 
 The Lidl, Kaufland and Fantastico adapters normalize retailer observations into one catalog. Only a recent successful refresh, valid offer dates and a known advertised price qualify an offer for the promotions page. The API supports retailer, currency and product search and returns validity dates and source URLs. Billa currently exposes an unavailable status. The basket catalog additionally requires a usable package and excludes member-only offers.
 
+The Promotions loyalty wallet displays photos of physical loyalty cards. Card images stay in local browser storage and are grouped by FinDash account for display. The wallet links to official loyalty program pages and public offers for Lidl, Fantastico, dm, BILLA and Kaufland. Live cards and personal coupons are accessed through the retailer apps.
+
 ## Shopping recommendations
 
 The optimizer reuses product normalization, match classification and whole-package selection across eligible store combinations. It compares baskets in one currency, includes optional per-store overhead, and ranks complete baskets within the supplied budget by estimated cost, store count, or verified savings. The verified-savings calculation uses exact matches with current advertised prices and a fixed cheapest complete single-store baseline. Results distinguish unmatched products, uncertain exclusions, suggested substitutions and estimated totals. The dashboard reads the last comparison summary from account-scoped session storage.

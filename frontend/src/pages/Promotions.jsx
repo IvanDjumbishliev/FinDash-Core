@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import api from "../api";
 import Deals from "../components/Deals";
 import DealSearcher from "../components/DealSearcher";
+import LoyaltyWallet from "../components/LoyaltyWallet";
 import kauflandLogo from "../assets/kaufland-logo.svg";
 import lidlLogo from "../assets/lidl-logo.svg";
 import fantasticoLogo from "../assets/fantastico-logo.png";
@@ -42,7 +43,7 @@ export default function Promotions() {
           <span className="eyebrow">03 / Live Retail Market Feed</span>
           <h1>Supermarket promotions</h1>
           <p>
-            Inspect live promotional feeds across Sofia retail chains or query every catalog simultaneously.
+            Compare supermarket offers and bring up your loyalty cards at checkout.
           </p>
         </div>
         <div className="promotions-hero-actions">
@@ -58,6 +59,7 @@ export default function Promotions() {
         </div>
       </header>
 
+      <LoyaltyWallet />
       <div className="promotions-container">
         <Deals stores={stores} results={results} />
         <DealSearcher stores={stores} results={results} />
